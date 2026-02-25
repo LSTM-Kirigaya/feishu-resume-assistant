@@ -1,0 +1,85 @@
+{
+  "id": "resume_002",
+  "email_info": {
+    "subject": "应聘后端工程师 - 李四 - 8 年 Java 经验",
+    "from": "lisi.backend@163.com",
+    "to": "zhelonghuang@qq.com",
+    "received_time": "2026-02-26T10:15:00+08:00",
+    "message_id": "<20260226101500.ABC123@163.com>"
+  },
+  "candidate_info": {
+    "name": "李四",
+    "gender": "男",
+    "age": "32",
+    "email": "lisi.backend@163.com",
+    "phone": "13900139000",
+    "location": "上海市浦东新区",
+    "position": "后端工程师",
+    "self_introduction": "8 年 Java 开发经验，精通 Spring Boot、Spring Cloud 微服务架构，有丰富的分布式系统设计经验。曾主导多个高并发、高可用系统的架构设计，对性能调优、数据库优化有深入实践。",
+    "education": [
+      {
+        "school": "清华大学",
+        "major": "软件工程",
+        "degree": "硕士",
+        "start_date": "2012-09",
+        "end_date": "2015-06"
+      },
+      {
+        "school": "武汉大学",
+        "major": "计算机科学与技术",
+        "degree": "本科",
+        "start_date": "2008-09",
+        "end_date": "2012-06"
+      }
+    ],
+    "work_experience": [
+      {
+        "company": "某互联网大厂",
+        "position": "技术专家",
+        "start_date": "2020-07",
+        "end_date": "2026-02",
+        "description": "负责核心业务系统的架构设计和开发，带领 10 人团队支撑日均亿级流量的系统稳定运行。主导了系统从单体到微服务的演进，完成了多次架构升级。"
+      },
+      {
+        "company": "某金融科技公司",
+        "position": "高级 Java 工程师",
+        "start_date": "2015-07",
+        "end_date": "2020-06",
+        "description": "负责支付系统的开发，参与设计了支撑千万级日交易的支付平台。深入参与系统性能优化，将核心接口响应时间从 200ms 降低到 50ms。"
+      }
+    ],
+    "project_experience": [
+      {
+        "name": "分布式支付平台",
+        "role": "架构师",
+        "start_date": "2021-01",
+        "end_date": "2021-12",
+        "description": "设计并实现了支持高并发、高可用的分布式支付平台，日交易峰值达 1000 万笔，系统可用性达 99.99%。"
+      },
+      {
+        "name": "微服务治理平台",
+        "role": "技术负责人",
+        "start_date": "2022-06",
+        "end_date": "2023-06",
+        "description": "基于 Spring Cloud Alibaba 构建微服务治理平台，实现服务注册发现、配置中心、链路追踪等核心功能，支撑公司 200+ 微服务的稳定运行。"
+      }
+    ],
+    "skills": "Java, Spring Boot, Spring Cloud, MySQL, Redis, RocketMQ, Kubernetes, Docker, Elasticsearch, Prometheus",
+    "languages": "普通话（母语），英语（CET-6，流利阅读技术文档）",
+    "certificates": "Oracle Java OCP 认证，AWS 解决方案架构师",
+    "expected_salary": "40-50k",
+    "available_date": "2026-04-01",
+    "summary": "对技术有热情，善于学习和分享。有多次从 0 到 1 构建系统的经验，对架构设计、性能优化有深入理解。"
+  },
+  "attachments": [
+    {
+      "filename": "李四 - 后端工程师简历.pdf",
+      "size": 312456,
+      "mime_type": "application/pdf",
+      "local_path": "mock/resumes/lisi_resume.pdf"
+    }
+  ],
+  "llm_processed": true,
+  "processed_time": "2026-02-26T10:20:00+08:00",
+  "confidence_score": 0.97
+}

@@ -11,7 +11,12 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "lint": "eslint src/**/*.ts",
-    "clean": "rimraf dist"
+    "clean": "rimraf dist",
+    "skill:fields": "node .qwen/skills/skill1-bitable-fields/create-fields.js",
+    "skill:records": "node .qwen/skills/skill2-bitable-records/write-records.js",
+    "skill:filter": "node .qwen/skills/skill3-resume-filter/filter-resumes.js",
+    "skill:filter:mock": "npm run skill:filter -- --source=mock",
+    "skill:filter:preview": "npm run skill:filter -- --source=mock --dryRun"
   },
   "keywords": [
     "feishu",

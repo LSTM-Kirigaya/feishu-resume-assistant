@@ -1,0 +1,85 @@
+{
+  "id": "resume_003",
+  "email_info": {
+    "subject": "应聘产品经理 - 王五 - 6 年产品经验",
+    "from": "wangwu.pm@qq.com",
+    "to": "zhelonghuang@qq.com",
+    "received_time": "2026-02-26T11:00:00+08:00",
+    "message_id": "<20260226110000.XYZ789@qq.com>"
+  },
+  "candidate_info": {
+    "name": "王五",
+    "gender": "女",
+    "age": "29",
+    "email": "wangwu.pm@qq.com",
+    "phone": "13700137000",
+    "location": "深圳市南山区",
+    "position": "产品经理",
+    "self_introduction": "6 年产品经验，主导过多个百万级用户产品的设计和管理。擅长用户需求分析、产品规划、数据分析，有良好的跨部门协作能力。对 B 端和 C 端产品都有丰富经验。",
+    "education": [
+      {
+        "school": "复旦大学",
+        "major": "工商管理",
+        "degree": "硕士",
+        "start_date": "2015-09",
+        "end_date": "2017-06"
+      },
+      {
+        "school": "中山大学",
+        "major": "市场营销",
+        "degree": "本科",
+        "start_date": "2011-09",
+        "end_date": "2015-06"
+      }
+    ],
+    "work_experience": [
+      {
+        "company": "某创业公司",
+        "position": "产品总监",
+        "start_date": "2022-03",
+        "end_date": "2026-02",
+        "description": "负责公司核心产品线的整体规划和管理，带领 8 人产品团队。从 0 到 1 打造了公司 flagship 产品，上线 1 年用户突破 100 万，获得行业创新奖。"
+      },
+      {
+        "company": "某知名互联网公司",
+        "position": "高级产品经理",
+        "start_date": "2017-07",
+        "end_date": "2022-02",
+        "description": "负责核心业务线的产品设计和迭代，主导多个重要版本的产品规划。通过数据驱动的产品优化，将核心指标提升了 30%。"
+      }
+    ],
+    "project_experience": [
+      {
+        "name": "企业 SaaS 管理平台",
+        "role": "产品负责人",
+        "start_date": "2022-06",
+        "end_date": "2023-06",
+        "description": "从 0 到 1 设计并推出了企业 SaaS 管理平台，服务超过 1000 家企业客户，年营收突破 5000 万。"
+      },
+      {
+        "name": "用户增长体系",
+        "role": "核心产品",
+        "start_date": "2020-01",
+        "end_date": "2021-06",
+        "description": "设计并实施了完整的用户增长体系，包括拉新、激活、留存、转化全流程，将用户 LTV 提升了 50%。"
+      }
+    ],
+    "skills": "产品设计，用户研究，数据分析，Axure，Sketch，SQL，A/B 测试，敏捷开发",
+    "languages": "普通话（母语），英语（TEM-8，流利沟通）",
+    "certificates": "NPDP 产品经理国际认证，PMP 项目管理认证",
+    "expected_salary": "35-45k",
+    "available_date": "2026-03-20",
+    "summary": "热爱产品工作，对用户有深刻的理解和同理心。善于从数据中发现问题和机会，有良好的逻辑思维和沟通能力。"
+  },
+  "attachments": [
+    {
+      "filename": "王五 - 产品经理简历.pdf",
+      "size": 278934,
+      "mime_type": "application/pdf",
+      "local_path": "mock/resumes/wangwu_resume.pdf"
+    }
+  ],
+  "llm_processed": true,
+  "processed_time": "2026-02-26T11:05:00+08:00",
+  "confidence_score": 0.93
+}

@@ -78,6 +78,10 @@ export class FeishuService {
     }
 
     const url = `${this.baseUrl}/open-apis/auth/v3/tenant_access_token/internal`;
+    
+    logger.debug(`请求飞书 Token: ${url}`);
+    logger.debug(`App ID: ${config.feishu.appId}`);
+    
     const response = await this.fetchFn(url, {
       method: 'POST',
       headers: {
@@ -89,15 +93,36 @@ export class FeishuService {
       }),
     });
 
+    logger.debug(`飞书响应状态：${response.status}`);
+    
     const result = await response.json() as FeishuResponse<{ tenant_access_token: string; expire: number }>;
     
+    logger.debug(`飞书响应数据：${JSON.stringify(result)}`);
+    
     if (result.code !== 0) {
-      throw new Error(`获取飞书 Token 失败：${result.msg}`);
+      throw new Error(`获取飞书 Token 失败 (code=${result.code}): ${result.msg}`);
+    }
+    
+    // 飞书内部应用返回格式：code, expire, msg, tenant_access_token (没有 data 包装)
+    // 标准应用返回格式：code, msg, data: { tenant_access_token, expire }
+    let token: string;
+    let expire: number;
+    
+    if (result.data && result.data.tenant_access_token) {
+      // 标准应用格式
+      token = result.data.tenant_access_token;
+      expire = result.data.expire;
+    } else if ((result as any).tenant_access_token) {
+      // 内部应用格式
+      token = (result as any).tenant_access_token;
+      expire = (result as any).expire;
+    } else {
+      throw new Error(`获取飞书 Token 失败：响应格式异常`);
     }
 
-    this.tenantAccessToken = result.data!.tenant_access_token;
+    this.tenantAccessToken = token;
     // 提前 5 分钟过期
-    this.tokenExpireTime = Date.now() + (result.data!.expire - 300) * 1000;
+    this.tokenExpireTime = Date.now() + (expire - 300) * 1000;
     
     logger.debug('飞书 Tenant Access Token 获取成功');
     return this.tenantAccessToken;

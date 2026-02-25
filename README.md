@@ -39,6 +39,12 @@
 
 ```
 feishu-resume-assistant/
+├── .qwen/
+│   └── skills/             # 可复用技能目录
+│       ├── SKILL.md        # 技能说明
+│       ├── skill1-bitable-fields/      # 创建多维表格字段
+│       ├── skill2-bitable-records/     # 写入记录
+│       └── skill3-resume-filter/       # 简历筛选
 ├── docs/                    # 文档目录
 │   └── PRD.md              # 产品需求文档
 ├── src/                     # 源代码目录
@@ -107,6 +113,51 @@ npm start
 | `FEISHU_BITABLE_TOKEN` | 飞书多维表格 Token | your_token |
 
 详细配置请参考 `.env.example` 文件。
+
+## 🎯 技能脚本
+
+项目提供了可复用的技能脚本，用于快速执行常见任务：
+
+### 创建多维表格字段
+
+```bash
+# 使用 npm 脚本
+npm run skill:fields
+
+# 或直接运行
+node .qwen/skills/skill1-bitable-fields/create-fields.js
+```
+
+### 批量写入记录
+
+```bash
+# 从 JSON 文件加载数据
+npm run skill:records -- --data=./data.json
+
+# 程序化调用
+const { writeRecords } = require('./.qwen/skills/skill2-bitable-records/write-records');
+await writeRecords({ records: [...] });
+```
+
+### 简历筛选并写入
+
+```bash
+# 从 Mock 目录加载简历
+npm run skill:filter:mock
+
+# 带筛选规则（最少 5 年经验）
+npm run skill:filter -- --source=mock --minExperience=5
+
+# 预览模式（不实际写入）
+npm run skill:filter:preview
+
+# 关键词筛选
+npm run skill:filter -- --source=mock --keywords="React,Vue" --excludeKeywords="兼职"
+```
+
+详细文档请查看 [`.qwen/skills/SKILL.md`](.qwen/skills/SKILL.md)。
+
+---
 
 ## 💻 开发指南
 

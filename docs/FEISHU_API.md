@@ -1,0 +1,967 @@
+# 飞书 API
+
+## Docs
+- 应用权限 [简介](https://feishu.apifox.cn/doc-1939247.md): 
+- 应用权限 [权限列表](https://feishu.apifox.cn/doc-1939254.md): 
+- API 调用指南 [API 列表](https://feishu.apifox.cn/doc-1939273.md): 
+- API 调用指南 [频控策略](https://feishu.apifox.cn/doc-1939846.md): 
+- API 调用指南 [通用参数](https://feishu.apifox.cn/doc-1939818.md): 
+- API 调用指南 [通用错误码](https://feishu.apifox.cn/doc-1939850.md): 
+- API 调用指南 > 调用流程 [流程概述](https://feishu.apifox.cn/doc-1939827.md): 
+- API 调用指南 > 调用流程 [获取访问凭证](https://feishu.apifox.cn/doc-1939834.md): 
+- API 调用指南 > 调用流程 [申请 API 权限](https://feishu.apifox.cn/doc-1939829.md): 
+- API 调用指南 > 调用流程 [配置应用数据权限](https://feishu.apifox.cn/doc-7518379.md): 
+- API 调用指南 > 调用流程 [设置 IP 白名单](https://feishu.apifox.cn/doc-1939836.md): 
+- API 调用指南 > 调用流程 [调用 API](https://feishu.apifox.cn/doc-1939841.md): 
+- 事件与回调 > 事件订阅 [事件概述](https://feishu.apifox.cn/doc-1940218.md): 
+- 事件与回调 > 事件订阅 [事件列表](https://feishu.apifox.cn/doc-1940221.md): 
+- 事件与回调 > 事件订阅 [常见问题](https://feishu.apifox.cn/doc-7518446.md): 
+- 事件与回调 > 事件订阅 [事件订阅优化指南](https://feishu.apifox.cn/doc-7518459.md): 
+- 事件与回调 > 事件订阅 > 订阅流程 [步骤一：使用长连接接收事件](https://feishu.apifox.cn/doc-7518429.md): 
+- 事件与回调 > 事件订阅 > 订阅流程 [步骤一：将事件发送至开发者服务器](https://feishu.apifox.cn/doc-7518435.md): 
+- 事件与回调 > 事件订阅 > 订阅流程 [步骤二：添加事件](https://feishu.apifox.cn/doc-7518441.md): 
+- 事件与回调 > 事件订阅 > 订阅流程 [步骤三：接收事件](https://feishu.apifox.cn/doc-7518444.md): 
+- 事件与回调 > 回调订阅 [回调概述](https://feishu.apifox.cn/doc-7518464.md): 
+- 事件与回调 > 回调订阅 [步骤一：选择订阅方式（使用长连接接收回调）](https://feishu.apifox.cn/doc-7518469.md): 
+- 事件与回调 > 回调订阅 [步骤一：选择订阅方式（将回调发送至开发者服务器）](https://feishu.apifox.cn/doc-7518470.md): 
+- 事件与回调 > 回调订阅 [步骤二：添加回调](https://feishu.apifox.cn/doc-7518471.md): 
+- 事件与回调 > 回调订阅 [步骤三：接收回调](https://feishu.apifox.cn/doc-7518486.md): 
+- 服务端 SDK [服务端 SDK](https://feishu.apifox.cn/doc-1940248.md): 
+- 服务端 SDK [常见问题](https://feishu.apifox.cn/doc-7518657.md): 
+- 服务端 SDK > Java SDK 指南 [开发前准备](https://feishu.apifox.cn/doc-7518510.md): 
+- 服务端 SDK > Java SDK 指南 [调用服务端 API](https://feishu.apifox.cn/doc-7518536.md): 
+- 服务端 SDK > Java SDK 指南 [处理事件](https://feishu.apifox.cn/doc-7518538.md): 
+- 服务端 SDK > Java SDK 指南 [处理回调](https://feishu.apifox.cn/doc-7518559.md): 
+- 服务端 SDK > Java SDK 指南 [场景示例](https://feishu.apifox.cn/doc-7518560.md): 
+- 服务端 SDK > Golang SDK 指南 [开发前准备](https://feishu.apifox.cn/doc-7518568.md): 
+- 服务端 SDK > Golang SDK 指南 [调用服务端 API](https://feishu.apifox.cn/doc-7518569.md): 
+- 服务端 SDK > Golang SDK 指南 [处理事件](https://feishu.apifox.cn/doc-7518571.md): 
+- 服务端 SDK > Golang SDK 指南 [处理回调](https://feishu.apifox.cn/doc-7518573.md): 
+- 服务端 SDK > Golang SDK 指南 [场景示例](https://feishu.apifox.cn/doc-7518577.md): 
+- 服务端 SDK > Python SDK 指南 [开发前准备](https://feishu.apifox.cn/doc-7518580.md): 
+- 服务端 SDK > Python SDK 指南 [调用服务端 API](https://feishu.apifox.cn/doc-7518581.md): 
+- 服务端 SDK > Python SDK 指南 [处理事件](https://feishu.apifox.cn/doc-7518585.md): 
+- 服务端 SDK > Python SDK 指南 [处理回调](https://feishu.apifox.cn/doc-7518584.md): 
+- 服务端 SDK > Python SDK 指南 [场景示例](https://feishu.apifox.cn/doc-7518627.md): 
+- 服务端 SDK > NodeJS SDK 指南 [开发前准备](https://feishu.apifox.cn/doc-7518636.md): 
+- 服务端 SDK > NodeJS SDK 指南 [调用服务端 API](https://feishu.apifox.cn/doc-7518639.md): 
+- 服务端 SDK > NodeJS SDK 指南 [处理事件](https://feishu.apifox.cn/doc-7518650.md): 
+- 服务端 SDK > NodeJS SDK 指南 [处理回调](https://feishu.apifox.cn/doc-7518652.md): 
+- 服务端 SDK > NodeJS SDK 指南 [场景示例](https://feishu.apifox.cn/doc-7518653.md): 
+- 认证及授权 > 登录态管理 [资源介绍](https://feishu.apifox.cn/doc-1940540.md): 
+- 通讯录 [概述](https://feishu.apifox.cn/doc-391340.md): 
+- 通讯录 [常见问题](https://feishu.apifox.cn/doc-391342.md): 
+- 通讯录 > 权限范围 [权限范围资源介绍](https://feishu.apifox.cn/doc-1940721.md): 
+- 通讯录 > 权限范围 > 事件 [通讯录权限范围变更](https://feishu.apifox.cn/doc-1942224.md): 
+- 通讯录 > 用户 [资源介绍](https://feishu.apifox.cn/doc-391344.md): 
+- 通讯录 > 用户 [国家/地区 Code 参照表](https://feishu.apifox.cn/doc-392291.md): 
+- 通讯录 > 用户 > 事件 [员工信息被修改](https://feishu.apifox.cn/doc-392292.md): 
+- 通讯录 > 用户 > 事件 [员工离职](https://feishu.apifox.cn/doc-392293.md): 
+- 通讯录 > 用户 > 事件 [员工入职](https://feishu.apifox.cn/doc-392294.md): 
+- 通讯录 > 用户组 [资源介绍](https://feishu.apifox.cn/doc-394794.md): 
+- 通讯录 > 自定义用户字段 [资源介绍](https://feishu.apifox.cn/doc-395688.md): 
+- 通讯录 > 自定义用户字段 > 事件 [成员字段变更](https://feishu.apifox.cn/doc-448849.md): 
+- 通讯录 > 人员类型 [资源介绍](https://feishu.apifox.cn/doc-394819.md): 
+- 通讯录 > 人员类型 > 事件 [新建人员类型](https://feishu.apifox.cn/doc-395683.md): 
+- 通讯录 > 人员类型 > 事件 [启用人员类型](https://feishu.apifox.cn/doc-395684.md): 
+- 通讯录 > 人员类型 > 事件 [停用人员类型](https://feishu.apifox.cn/doc-395685.md): 
+- 通讯录 > 人员类型 > 事件 [删除人员类型](https://feishu.apifox.cn/doc-395687.md): 
+- 通讯录 > 人员类型 > 事件 [修改人员类型名称](https://feishu.apifox.cn/doc-395686.md): 
+- 通讯录 > 部门 [资源介绍](https://feishu.apifox.cn/doc-392295.md): 
+- 通讯录 > 部门 > 事件 [创建部门](https://feishu.apifox.cn/doc-394790.md): 
+- 通讯录 > 部门 > 事件 [删除部门](https://feishu.apifox.cn/doc-394791.md): 
+- 通讯录 > 部门 > 事件 [修改部门信息](https://feishu.apifox.cn/doc-394792.md): 
+- 通讯录 > 单位 [资源介绍](https://feishu.apifox.cn/doc-394806.md): 
+- 通讯录 > 用户组成员 [资源介绍](https://feishu.apifox.cn/doc-394802.md): 
+- 消息 [概述](https://feishu.apifox.cn/doc-1944888.md): 
+- 消息 [常见问题](https://feishu.apifox.cn/doc-1944903.md): 
+- 消息 > 消息内容介绍 [发送消息内容](https://feishu.apifox.cn/doc-1945306.md): 
+- 消息 > 消息内容介绍 [接收消息内容](https://feishu.apifox.cn/doc-1945309.md): 
+- 消息 > 消息管理 [资源介绍](https://feishu.apifox.cn/doc-1945316.md): 
+- 消息 > 消息管理 > 事件 [接收消息](https://feishu.apifox.cn/doc-1945610.md): 
+- 消息 > 消息管理 > 事件 [消息已读](https://feishu.apifox.cn/doc-1945618.md): 
+- 消息 > 消息管理 > 事件 [撤回消息](https://feishu.apifox.cn/doc-1945625.md): 
+- 消息 > 消息-消息卡片 [资源介绍](https://feishu.apifox.cn/doc-398396.md): 
+- 消息 > 表情回复 [资源介绍](https://feishu.apifox.cn/doc-1945762.md): 
+- 消息 > 表情回复 [表情文案说明](https://feishu.apifox.cn/doc-398404.md): 
+- 消息 > 表情回复 > 事件 [新增消息表情回复](https://feishu.apifox.cn/doc-448857.md): 
+- 消息 > 表情回复 > 事件 [删除消息表情回复](https://feishu.apifox.cn/doc-448858.md): 
+- 群组 [概述](https://feishu.apifox.cn/doc-1948185.md): 
+- 群组 > 群组管理 [资源介绍](https://feishu.apifox.cn/doc-398407.md): 
+- 群组 > 群组管理 [群 ID 说明](https://feishu.apifox.cn/doc-398408.md): 
+- 群组 > 群组管理 > 事件 [群解散](https://feishu.apifox.cn/doc-398447.md): 
+- 群组 > 群组管理 > 事件 [群配置修改](https://feishu.apifox.cn/doc-398449.md): 
+- 群组 > 群成员 [资源介绍](https://feishu.apifox.cn/doc-398451.md): 
+- 群组 > 群成员 > 事件 [用户进群](https://feishu.apifox.cn/doc-399884.md): 
+- 群组 > 群成员 > 事件 [用户出群](https://feishu.apifox.cn/doc-399886.md): 
+- 群组 > 群成员 > 事件 [撤销拉用户进群](https://feishu.apifox.cn/doc-399885.md): 
+- 群组 > 群成员 > 事件 [机器人进群](https://feishu.apifox.cn/doc-399882.md): 
+- 群组 > 群成员 > 事件 [机器人被移出群](https://feishu.apifox.cn/doc-399883.md): 
+- 群组 > 群成员 > 事件 [用户和机器人的会话首次被创建](https://feishu.apifox.cn/doc-399887.md): 
+- 群组 > 群公告 [资源介绍](https://feishu.apifox.cn/doc-399888.md): 
+- 群组 > 群菜单 [资源介绍](https://feishu.apifox.cn/doc-1949005.md): 
+- 云文档 [概述](https://feishu.apifox.cn/doc-401300.md): 
+- 云文档 [常见问题](https://feishu.apifox.cn/doc-401301.md): 
+- 云文档 > 云空间 [云空间概述](https://feishu.apifox.cn/doc-1949135.md): 
+- 云文档 > 云空间 [云空间常见问题](https://feishu.apifox.cn/doc-1949138.md): 
+- 云文档 > 云空间 > 素材 [素材概述](https://feishu.apifox.cn/doc-412743.md): 
+- 云文档 > 云空间 > 素材 > 分片上传素材 [概述](https://feishu.apifox.cn/doc-412752.md): 
+- 云文档 > 云空间 > 事件 > 列表 [多维表格字段变更](https://feishu.apifox.cn/doc-1949951.md): 
+- 云文档 > 云空间 > 事件 > 列表 [多维表格记录变更](https://feishu.apifox.cn/doc-1949955.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件标题变更](https://feishu.apifox.cn/doc-1949957.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件已读](https://feishu.apifox.cn/doc-1949961.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件编辑](https://feishu.apifox.cn/doc-1949962.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件协作者添加](https://feishu.apifox.cn/doc-1949963.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件协作者移除](https://feishu.apifox.cn/doc-1949965.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件删除到回收站](https://feishu.apifox.cn/doc-1949967.md): 
+- 云文档 > 云空间 > 事件 > 列表 [文件彻底删除](https://feishu.apifox.cn/doc-1949970.md): 
+- 云文档 > 云空间 > 上传 > 分片上传文件 [概述](https://feishu.apifox.cn/doc-401467.md): 
+- 云文档 > 云空间 > 导入 [概述](https://feishu.apifox.cn/doc-412907.md): 
+- 云文档 > 云空间 > 导出 [导出文件指南](https://feishu.apifox.cn/doc-1950023.md): 
+- 云文档 > 云空间 > 文档版本 [概述](https://feishu.apifox.cn/doc-1950057.md): 
+- 云文档 > 权限 [权限概述](https://feishu.apifox.cn/doc-1950098.md): 
+- 云文档 > 权限 [常见问题](https://feishu.apifox.cn/doc-1950105.md): 
+- 云文档 > 文档 [新版文档接入指南](https://feishu.apifox.cn/doc-412914.md): 
+- 云文档 > 文档 > 新版文档 [概述](https://feishu.apifox.cn/doc-1950636.md): 
+- 云文档 > 文档 > 新版文档 [数据结构](https://feishu.apifox.cn/doc-1950637.md): 
+- 云文档 > 文档 > 新版文档 [接入指南](https://feishu.apifox.cn/doc-1950645.md): 
+- 云文档 > 文档 > 旧版文档 [概述](https://feishu.apifox.cn/doc-412915.md): 
+- 云文档 > 文档 > 旧版文档 [准备接入文档 API](https://feishu.apifox.cn/doc-412916.md): 
+- 云文档 > 文档 > 旧版文档 [文档数据结构概述](https://feishu.apifox.cn/doc-412917.md): 
+- 云文档 > 文档 > 旧版文档 [文档数据结构参考](https://feishu.apifox.cn/doc-412918.md): 
+- 云文档 > 电子表格 [概述](https://feishu.apifox.cn/doc-1950986.md): 
+- 云文档 > 电子表格 [电子表格常见问题](https://feishu.apifox.cn/doc-1950988.md): 
+- 云文档 > 电子表格 [支持写入的数据类型](https://feishu.apifox.cn/doc-1950991.md): 
+- 云文档 > 电子表格 [支持数字格式类型](https://feishu.apifox.cn/doc-1950992.md): 
+- 云文档 > 电子表格 > 筛选 [筛选指南](https://feishu.apifox.cn/doc-419066.md): 
+- 云文档 > 电子表格 > 筛选视图 > 筛选条件 [筛选视图的筛选条件指南](https://feishu.apifox.cn/doc-425103.md): 
+- 云文档 > 电子表格 > 数据校验 [概述](https://feishu.apifox.cn/doc-418350.md): 
+- 云文档 > 电子表格 > 条件格式 [条件格式指南](https://feishu.apifox.cn/doc-417756.md): 
+- 云文档 > 电子表格 > 浮动图片 [浮动图片指南](https://feishu.apifox.cn/doc-436229.md): 
+- 云文档 > API参考 [创建文档](https://feishu.apifox.cn/doc-412919.md): 
+- 云文档 > API参考 [编辑文档内容](https://feishu.apifox.cn/doc-413734.md): 
+- 云文档 > 多维表格 [概述](https://feishu.apifox.cn/doc-436424.md): 
+- 云文档 > 多维表格 [接入指南](https://feishu.apifox.cn/doc-436427.md): 
+- 云文档 > 多维表格 [数据结构](https://feishu.apifox.cn/doc-436428.md): 
+- 云文档 > 多维表格 > 记录 [记录筛选开发指南](https://feishu.apifox.cn/doc-436454.md): 
+- 云文档 > 多维表格 > 字段 [字段编辑指南](https://feishu.apifox.cn/doc-436742.md): 
+- 云文档 > 多维表格 > 字段 [附件字段说明](https://feishu.apifox.cn/doc-436743.md): 
+- 云文档 > 多维表格 > 高级权限 [概述](https://feishu.apifox.cn/doc-1964912.md): 
+- 云文档 > 知识库 [概述](https://feishu.apifox.cn/doc-436777.md): 
+- 云文档 > 知识库 [常见问题](https://feishu.apifox.cn/doc-436779.md): 
+- 日历 [概述](https://feishu.apifox.cn/doc-438707.md): 
+- 日历 [常见问题](https://feishu.apifox.cn/doc-438708.md): 
+- 日历 > 日历管理 [资源介绍](https://feishu.apifox.cn/doc-438709.md): 
+- 日历 > 日历管理 > 事件 [日历变更](https://feishu.apifox.cn/doc-438903.md): 
+- 日历 > 日历访问控制 [资源介绍](https://feishu.apifox.cn/doc-438904.md): 
+- 日历 > 日历访问控制 > 事件 [创建 ACL](https://feishu.apifox.cn/doc-438907.md): 
+- 日历 > 日历访问控制 > 事件 [删除 ACL](https://feishu.apifox.cn/doc-438908.md): 
+- 日历 > 日程管理 [资源介绍](https://feishu.apifox.cn/doc-438909.md): 
+- 日历 > 日程管理 > 事件 [日程变更](https://feishu.apifox.cn/doc-439120.md): 
+- 日历 > 请假日程管理 [资源介绍](https://feishu.apifox.cn/doc-439141.md): 
+- 日历 > 会议室日程管理 > 事件 [会议室状态信息变更](https://feishu.apifox.cn/doc-1972609.md): 
+- 日历 > 会议室日程管理 > 事件 [第三方会议室日程变动](https://feishu.apifox.cn/doc-1972610.md): 
+- 日历 > 日程参与人 [资源介绍](https://feishu.apifox.cn/doc-439122.md): 
+- 日历 > 同步 Exchange 日历信息 [资源介绍](https://feishu.apifox.cn/doc-439145.md): 
+- 视频会议 [视频会议概述](https://feishu.apifox.cn/doc-439151.md): 
+- 视频会议 > 预约 [资源介绍](https://feishu.apifox.cn/doc-439153.md): 
+- 视频会议 > 会议 [资源介绍](https://feishu.apifox.cn/doc-439513.md): 
+- 视频会议 > 会议 > 事件 [企业会议开始](https://feishu.apifox.cn/doc-1972760.md): 
+- 视频会议 > 会议 > 事件 [企业会议结束](https://feishu.apifox.cn/doc-1972761.md): 
+- 视频会议 > 会议 > 事件 [会议开始](https://feishu.apifox.cn/doc-439523.md): 
+- 视频会议 > 会议 > 事件 [会议结束](https://feishu.apifox.cn/doc-439525.md): 
+- 视频会议 > 会议 > 事件 [加入会议](https://feishu.apifox.cn/doc-439526.md): 
+- 视频会议 > 会议 > 事件 [离开会议](https://feishu.apifox.cn/doc-439527.md): 
+- 视频会议 > 会议 > 事件 [开始录制](https://feishu.apifox.cn/doc-439528.md): 
+- 视频会议 > 会议 > 事件 [停止录制](https://feishu.apifox.cn/doc-439529.md): 
+- 视频会议 > 会议 > 事件 [录制完成](https://feishu.apifox.cn/doc-439530.md): 
+- 视频会议 > 会议 > 事件 [屏幕共享开始](https://feishu.apifox.cn/doc-439531.md): 
+- 视频会议 > 会议 > 事件 [屏幕共享结束](https://feishu.apifox.cn/doc-439532.md): 
+- 视频会议 > 录制 [资源介绍](https://feishu.apifox.cn/doc-439533.md): 
+- 视频会议 > 会议报告 [资源介绍](https://feishu.apifox.cn/doc-439536.md): 
+- 视频会议 > 导出 [资源介绍](https://feishu.apifox.cn/doc-1972825.md): 
+- 视频会议 > 会议室层级 [资源介绍](https://feishu.apifox.cn/doc-1972851.md): 
+- 视频会议 > 会议室管理 [资源介绍](https://feishu.apifox.cn/doc-1972892.md): 
+- 视频会议 > 会议室管理 > 事件 [创建会议室](https://feishu.apifox.cn/doc-1972975.md): 
+- 视频会议 > 会议室管理 > 事件 [更新会议室](https://feishu.apifox.cn/doc-1972979.md): 
+- 视频会议 > 会议室管理 > 事件 [删除会议室](https://feishu.apifox.cn/doc-1972982.md): 
+- 视频会议 > 会议室配置 [资源介绍](https://feishu.apifox.cn/doc-439714.md): 
+- 考勤打卡 [概述](https://feishu.apifox.cn/doc-1973055.md): 
+- 考勤打卡 [接入指南](https://feishu.apifox.cn/doc-441620.md): 
+- 考勤打卡 > 考勤统计 [功能介绍](https://feishu.apifox.cn/doc-442175.md): 
+- 考勤打卡 > 考勤用户管理 > 事件 [用户打卡成功](https://feishu.apifox.cn/doc-1974098.md): 
+- 考勤打卡 > 考勤用户管理 > 事件 [用户任务状态变更](https://feishu.apifox.cn/doc-1974099.md): 
+- 审批 [概述](https://feishu.apifox.cn/doc-442595.md): 
+- 审批 [常见问题](https://feishu.apifox.cn/doc-1974116.md): 
+- 审批 > 接入指南 [审批接入指南](https://feishu.apifox.cn/doc-1974107.md): 
+- 审批 > 接入指南 [原生审批接入指南](https://feishu.apifox.cn/doc-1974108.md): 
+- 审批 > 接入指南 [商店应用开发指南](https://feishu.apifox.cn/doc-1974109.md): 
+- 审批 > 接入指南 > 三方审批接入 [三方审批接入指南](https://feishu.apifox.cn/doc-1974113.md): 
+- 审批 > 接入指南 > 三方审批接入 [三方审批接入准备](https://feishu.apifox.cn/doc-1974114.md): 
+- 审批 > 接入指南 > 三方审批接入 [审批官方连接器](https://feishu.apifox.cn/doc-1974115.md): 
+- 审批 > 原生审批定义 [资源介绍](https://feishu.apifox.cn/doc-1974121.md): 
+- 审批 > 原生审批定义 [关联外部选项说明](https://feishu.apifox.cn/doc-1974123.md): 
+- 审批 > 原生审批实例 [资源介绍](https://feishu.apifox.cn/doc-1974145.md): 
+- 审批 > 原生审批任务 [资源介绍](https://feishu.apifox.cn/doc-1997192.md): 
+- 审批 > 原生审批文件 [资源介绍](https://feishu.apifox.cn/doc-1997366.md): 
+- 审批 > 原生审批评论 [资源介绍](https://feishu.apifox.cn/doc-1997387.md): 
+- 审批 > 三方审批定义 [资源介绍](https://feishu.apifox.cn/doc-1997483.md): 
+- 审批 > 三方审批定义 [三方快捷审批回调](https://feishu.apifox.cn/doc-1997521.md): 
+- 审批 > 三方审批实例 [资源介绍](https://feishu.apifox.cn/doc-1997524.md): 
+- 审批 > 三方审批任务 [资源介绍](https://feishu.apifox.cn/doc-1997585.md): 
+- 审批 > 审批事件 [功能介绍](https://feishu.apifox.cn/doc-1998389.md): 
+- 审批 > 审批事件 [订阅步骤](https://feishu.apifox.cn/doc-1998391.md): 
+- 审批 > 审批事件 [常见问题](https://feishu.apifox.cn/doc-1998393.md): 
+- 审批 > 审批事件 > 公用事件 [审批抄送状态变更](https://feishu.apifox.cn/doc-1998397.md): 
+- 审批 > 审批事件 > 公用事件 [审批任务状态变更](https://feishu.apifox.cn/doc-1998399.md): 
+- 审批 > 审批事件 > 公用事件 [审批实例状态变更](https://feishu.apifox.cn/doc-1998400.md): 
+- 审批 > 审批事件 > 公用事件 [审批定义更新](https://feishu.apifox.cn/doc-1998401.md): 
+- 审批 > 审批事件 > 特殊事件 [出差审批](https://feishu.apifox.cn/doc-1998402.md): 
+- 审批 > 审批事件 > 特殊事件 [外出审批](https://feishu.apifox.cn/doc-1998403.md): 
+- 审批 > 审批事件 > 特殊事件 [补卡审批](https://feishu.apifox.cn/doc-1998405.md): 
+- 审批 > 审批事件 > 特殊事件 [换班审批](https://feishu.apifox.cn/doc-1998406.md): 
+- 审批 > 审批事件 > 特殊事件 [加班审批](https://feishu.apifox.cn/doc-1998408.md): 
+- 审批 > 审批事件 > 特殊事件 [请假审批](https://feishu.apifox.cn/doc-1998411.md): 
+- 服务台 [概述](https://feishu.apifox.cn/doc-444609.md): 
+- 服务台 [接入指南](https://feishu.apifox.cn/doc-444610.md): 
+- 服务台 > 客服 > 客服技能规则 [客服技能及运算符](https://feishu.apifox.cn/doc-1998823.md): 
+- 服务台 > 工单 > 事件 [创建工单](https://feishu.apifox.cn/doc-444816.md): 
+- 服务台 > 工单 > 事件 [工单状态变更](https://feishu.apifox.cn/doc-444817.md): 
+- 服务台 > 工单 > 工单消息 [工单消息内容](https://feishu.apifox.cn/doc-1999119.md): 
+- 服务台 > 工单 > 工单自定义字段 [概述](https://feishu.apifox.cn/doc-445006.md): 
+- 服务台 > 知识库 > 知识库管理 [富文本](https://feishu.apifox.cn/doc-1999234.md): 
+- 服务台 > 推送中心 > 事件 [推送审核通知事件](https://feishu.apifox.cn/doc-444618.md): 
+- 任务 [任务概述](https://feishu.apifox.cn/doc-445980.md): 
+- 任务 [Markdown 模块](https://feishu.apifox.cn/doc-1999503.md): 
+- 任务 [任务字段补充说明](https://feishu.apifox.cn/doc-1999505.md): 
+- 任务 > 任务管理 [功能介绍](https://feishu.apifox.cn/doc-1999517.md): 
+- 任务 > 任务管理 > 事件 [任务信息变更（租户维度）](https://feishu.apifox.cn/doc-446164.md): 
+- 任务 > 任务管理 > 事件 [任务信息变更](https://feishu.apifox.cn/doc-446165.md): 
+- 任务 > 提醒 [功能介绍](https://feishu.apifox.cn/doc-446166.md): 
+- 任务 > 评论 [概述](https://feishu.apifox.cn/doc-446181.md): 
+- 任务 > 评论 > 事件 [任务评论信息变更](https://feishu.apifox.cn/doc-446182.md): 
+- 任务 > 关注人 [功能介绍](https://feishu.apifox.cn/doc-1999731.md): 
+- 任务 > 执行者 [功能介绍](https://feishu.apifox.cn/doc-446178.md): 
+- 应用信息 > 事件 [新增应用反馈](https://feishu.apifox.cn/doc-2003504.md): 
+- 应用信息 > 事件 [反馈更新](https://feishu.apifox.cn/doc-2003508.md): 
+- 应用信息 > 事件 [应用创建](https://feishu.apifox.cn/doc-2003510.md): 
+- 应用信息 > 事件 [首次启用应用](https://feishu.apifox.cn/doc-2003514.md): 
+- 应用信息 > 事件 [应用停启用](https://feishu.apifox.cn/doc-2003518.md): 
+- 应用信息 > 事件 [应用商店应用购买](https://feishu.apifox.cn/doc-2003520.md): 
+- 应用信息 > 事件 [app_ticket 事件](https://feishu.apifox.cn/doc-2003522.md): 
+- 应用信息 > 事件 [应用卸载](https://feishu.apifox.cn/doc-2003524.md): 
+- 应用信息 > 事件 [应用可用性范围增加](https://feishu.apifox.cn/doc-2003525.md): 
+- 应用信息 > 事件 [申请发布应用](https://feishu.apifox.cn/doc-2003533.md): 
+- 应用信息 > 事件 [撤回应用发布申请](https://feishu.apifox.cn/doc-2003535.md): 
+- 应用信息 > 事件 [未命名文档](https://feishu.apifox.cn/doc-2003541.md): 
+- 个人设置 > 系统统计 [功能介绍](https://feishu.apifox.cn/doc-2003741.md): 
+- 搜索 [概述](https://feishu.apifox.cn/doc-447207.md): 
+- 搜索 [接入指南](https://feishu.apifox.cn/doc-2004143.md): 
+- 搜索 [常见问题](https://feishu.apifox.cn/doc-2004147.md): 
+- 管理后台 > 数据报表管理 [功能介绍](https://feishu.apifox.cn/doc-2005787.md): 
+- 管理后台 > 企业勋章 [功能介绍](https://feishu.apifox.cn/doc-2005804.md): 
+- 飞书人事（标准版） [接入指南](https://feishu.apifox.cn/doc-2005896.md): 
+- 招聘 [概述](https://feishu.apifox.cn/doc-447216.md): 
+- 招聘 [错误码](https://feishu.apifox.cn/doc-447217.md): 
+- OKR [概述](https://feishu.apifox.cn/doc-447650.md): 
+- 智能门禁 [概述](https://feishu.apifox.cn/doc-447844.md): 
+- 智能门禁 > 用户管理 > 事件 [用户变更](https://feishu.apifox.cn/doc-447851.md): 
+- 智能门禁 > 人脸图片 [概述](https://feishu.apifox.cn/doc-447852.md): 
+- 企业百科 [概述](https://feishu.apifox.cn/doc-447861.md): 
+
+## API Docs
+- 事件与回调 > 事件订阅 [获取事件出口 IP](https://feishu.apifox.cn/api-362523913.md): 飞书开放平台向应用配置的回调地址推送事件时，是通过特定的 IP 发送出去的，应用可以通过本接口获取所有相关的 IP 地址。
+- 认证及授权 > 登录态管理 [获取登录用户信息](https://feishu.apifox.cn/api-58165582.md): 通过 `user_access_token` 获取登录用户的信息。
+- 认证及授权 > 登录态管理 [批量获取脱敏的用户登录信息](https://feishu.apifox.cn/api-58167779.md): 该接口用于查询用户的登录信息。
+- 认证及授权 > 登录态管理 [退出登录](https://feishu.apifox.cn/api-362631507.md): 
+- 认证及授权 > 获取访问凭证 [自建应用获取 tenant_access_token](https://feishu.apifox.cn/api-58156651.md): ### 错误码
+- 认证及授权 > 获取访问凭证 [自建应用获取 app_access_token](https://feishu.apifox.cn/api-58156982.md): 自建应用通过此接口获取`app_access_token`。
+- 认证及授权 > 获取访问凭证 [获取 user_access_token](https://feishu.apifox.cn/api-58160393.md): 根据[登录预授权码](https://open.feishu.cn/document/ukTMukTMukTM/ukzN4UjL5cDO14SO3gTN) code 获取 `user_access_token`。
+- 认证及授权 > 获取访问凭证 [商店应用获取 app_access_token](https://feishu.apifox.cn/api-58157203.md): 商店应用通过此接口获取`app_access_token`。
+- 认证及授权 > 获取访问凭证 [刷新 user_access_token](https://feishu.apifox.cn/api-58161503.md): `user_access_token` 的最大有效期是 6900 秒。当 `user_access_token` 过期时，可以调用本接口获取新的 `user_access_token`。
+- 认证及授权 > 获取访问凭证 [重新获取 app_ticket](https://feishu.apifox.cn/api-58162606.md): 飞书开放平台每隔 1 小时会给应用推送一次最新的 `app_ticket`，应用也可以主动调用此接口，触发飞书开放平台进行即时推送。
+- 认证及授权 > 获取访问凭证 [商店应用获取 tenant_access_token](https://feishu.apifox.cn/api-58158636.md): 商店应用通过此接口获取`tenant_access_token`。
+- 通讯录 > 权限范围 [通讯录权限范围变更](https://feishu.apifox.cn/api-58177185.md): 该接口用于获取应用被授权可访问的通讯录范围，包括可访问的部门列表、用户列表和用户组列表。授权范围为全员时，返回的部门列表为该企业所有的一级部门；否则返回的部门为管理员在设置授权范围时勾选的部门（不包含勾选部门的子部门）。
+- 通讯录 > 用户 [创建用户](https://feishu.apifox.cn/api-9021014.md): 使用该接口向通讯录创建一个用户，可以理解为员工入职。创建用户后只返回有数据权限的数据。具体的数据权限的与字段的对应关系请参照应用权限。
+- 通讯录 > 用户 [删除用户](https://feishu.apifox.cn/api-9021019.md): 该接口向通讯录删除一个用户信息，可以理解为员工离职。
+- 通讯录 > 用户 [修改用户部分信息](https://feishu.apifox.cn/api-9021017.md): 该接口用于更新通讯录中用户的字段，未传递的参数不会更新。
+- 通讯录 > 用户 [获取单个用户信息](https://feishu.apifox.cn/api-9021015.md): 该接口用于获取通讯录中单个用户的信息。
+- 通讯录 > 用户 [更新用户所有信息](https://feishu.apifox.cn/api-9021018.md): 该接口用于更新通讯录中用户的字段。
+- 通讯录 > 用户 [获取单个用户信息](https://feishu.apifox.cn/api-58266827.md): 该接口用于获取通讯录中单个用户的信息。
+- 通讯录 > 用户 [获取部门直属用户列表](https://feishu.apifox.cn/api-9021016.md): 部门ID 必填，根部门的部门ID为0
+- 通讯录 > 用户 [通过手机号或邮箱获取用户 ID](https://feishu.apifox.cn/api-9089109.md): 通过该接口，可使用手机号/邮箱获取用户的 ID 信息，具体获取支持的 ID 类型包括 open_id、user_id、union_id，可通过查询参数指定。
+- 通讯录 > 用户组 [创建用户组](https://feishu.apifox.cn/api-9228810.md): 使用该接口创建用户组，请注意创建用户组时应用的通讯录权限范围需为“全部员工”，否则会创建失败，[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组 [删除用户组](https://feishu.apifox.cn/api-9231631.md): 通过该接口可删除企业中的用户组，请注意删除用户组时应用的通讯录权限范围需为“全部员工”，否则会删除失败，[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组 [更新用户组](https://feishu.apifox.cn/api-9229711.md): 使用该接口更新用户组信息，请注意更新用户组时应用的通讯录权限范围需为“全部员工”，否则会更新失败。[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组 [查询指定用户组](https://feishu.apifox.cn/api-58271226.md): 根据用户组 ID 查询某个用户组的基本信息，支持查询普通用户组和动态用户组。请确保应用的通讯录权限范围里包括该用户组或者是“全部员工”，[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组 [查询用户组列表](https://feishu.apifox.cn/api-9233941.md): 通过该接口可查询企业的用户组列表，如果应用的通讯录权限范围是“全部员工”，则可获取企业全部用户组列表。如果应用的通讯录权限范围不是“全部员工”，则仅可获取通讯录权限范围内的用户组。[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组 [查询用户所属用户组](https://feishu.apifox.cn/api-58272184.md): 通过该接口可查询该用户所属的用户组列表，可分别查询普通用户组和动态用户组。如果应用的通讯录权限范围是“全部员工”，则可获取该员工所属的全部用户组列表。如果应用的通讯录权限范围不是“全部员工”，则仅可获取通讯录权限范围内该员工所属的用户组。[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 自定义用户字段 [获取企业自定义用户字段](https://feishu.apifox.cn/api-9021013.md): 获取企业自定义的用户字段配置信息
+- 通讯录 > 人员类型 [新增人员类型](https://feishu.apifox.cn/api-9021012.md): 新增自定义人员类型
+- 通讯录 > 人员类型 [删除人员类型](https://feishu.apifox.cn/api-9021011.md): 删除自定义人员枚举
+- 通讯录 > 人员类型 [更新人员类型](https://feishu.apifox.cn/api-9021010.md): 更新自定义人员类型
+- 通讯录 > 人员类型 [查询人员类型](https://feishu.apifox.cn/api-9021009.md): 该接口用于获取员工的人员类型
+- 通讯录 > 部门 [创建部门](https://feishu.apifox.cn/api-9021001.md): 该接口用于向通讯录中创建部门。
+- 通讯录 > 部门 [删除部门](https://feishu.apifox.cn/api-9021008.md): 该接口用于向通讯录中删除部门。
+- 通讯录 > 部门 [修改部门部分信息](https://feishu.apifox.cn/api-9021006.md): 该接口用于更新通讯录中部门的信息中的任一个字段。
+- 通讯录 > 部门 [获取单个部门信息](https://feishu.apifox.cn/api-9021002.md): 该接口用于向通讯录获取单个部门信息。
+- 通讯录 > 部门 [更新部门所有信息](https://feishu.apifox.cn/api-9021007.md): 该接口用于更新当前部门所有信息。
+- 通讯录 > 部门 [部门群转为普通群](https://feishu.apifox.cn/api-58290261.md): 通过该接口将部门群转为普通群。
+- 通讯录 > 部门 [获取单个部门信息](https://feishu.apifox.cn/api-58296620.md): 该接口用于向通讯录获取单个部门信息。
+- 通讯录 > 部门 [获取子部门列表](https://feishu.apifox.cn/api-9021003.md): 通过部门ID获取部门的子部门列表。
+- 通讯录 > 部门 [获取父部门信息](https://feishu.apifox.cn/api-9021004.md): 该接口用来递归获取部门父部门的信息，并按照由子到父的顺序返回有权限的父部门信息列表。
+- 通讯录 > 部门 [搜索部门](https://feishu.apifox.cn/api-9021005.md):  搜索部门，用户通过关键词查询可见的部门数据，部门可见性需要管理员在后台配置。
+- 通讯录 > 单位 [创建单位](https://feishu.apifox.cn/api-9239720.md): 使用该接口创建单位，需要有更新单位的权限。注意：单位功能属于旗舰版付费功能，企业需开通对应版本才可以创建单位。
+- 通讯录 > 单位 [删除单位](https://feishu.apifox.cn/api-9246960.md): 使用该接口删除单位，需要有更新单位的权限。注意：如果单位的单位类型被其它的业务使用，不允许删除。
+- 通讯录 > 单位 [修改单位信息](https://feishu.apifox.cn/api-9244084.md): 调用该接口，需要有更新单位的权限。注意：单位功能属于旗舰版付费功能，企业需开通对应版本才可以修改单位
+- 通讯录 > 单位 [建立部门与单位的绑定关系](https://feishu.apifox.cn/api-9248780.md): 通过该接口建立部门与单位的绑定关系。由于单位是旗舰版付费功能，企业需开通相关版本，否则会绑定失败，不同版本请参考[飞书版本对比](https://www.feishu.cn/service)
+- 通讯录 > 单位 [解除部门与单位的绑定关系](https://feishu.apifox.cn/api-9249325.md): 通过该接口解除部门与单位的绑定关系，需更新单位的权限，需对应部门的通讯录权限。由于单位是旗舰版付费功能，企业需开通相关功能，否则会解绑失败
+- 通讯录 > 单位 [获取单位绑定的部门列表](https://feishu.apifox.cn/api-9250341.md): 通过该接口获取单位绑定的部门列表，需具有获取单位的权限
+- 通讯录 > 单位 [获取单位信息](https://feishu.apifox.cn/api-9247216.md): 该接口用于获取单位信息。
+- 通讯录 > 单位 [获取单位列表](https://feishu.apifox.cn/api-9247794.md): 通过该接口获取企业的单位列表，需获取单位的权限
+- 通讯录 > 用户组成员 [添加用户组成员](https://feishu.apifox.cn/api-9235773.md): 向用户组中添加成员(目前成员仅支持用户，未来会支持部门)，如果应用的通讯录权限范围是“全部员工”，则可将任何成员添加到任何用户组。如果应用的通讯录权限范围不是“全部员工”，则仅可将通讯录权限范围中的成员添加到通讯录权限范围的用户组中，[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组成员 [批量添加用户组成员](https://feishu.apifox.cn/api-58321792.md): 向普通用户组中批量添加成员(目前仅支持添加用户，暂不支持添加部门），如果应用的通讯录权限范围是“全部员工”，则可将任何成员添加到任何用户组。如果应用的通讯录权限范围不是“全部员工”，则仅可将通讯录权限范围中的成员添加到通讯录权限范围的用户组中，[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组成员 [移除用户组成员](https://feishu.apifox.cn/api-9236310.md): 从用户组中移除成员 (目前成员仅支持用户，未来会支持部门)，如果应用的通讯录权限范围是“全部员工”，则可将任何成员移出任何用户组。如果应用的通讯录权限范围不是“全部员工”，则仅可将通讯录权限范围中的成员从通讯录权限范围的用户组中移除， [点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组成员 [查询用户组成员列表](https://feishu.apifox.cn/api-9237091.md): 通过该接口可查询某个用户组的成员(目前成员仅支持用户，未来会支持部门)列表，如果应用的通讯录权限范围是“全部员工”，则可查询企业内任何用户组的成员列表。如果应用的通讯录权限范围不是“全部员工”，则仅可查询通讯录权限范围中的用户组的成员列表，[点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 通讯录 > 用户组成员 [批量移除用户组成员](https://feishu.apifox.cn/api-58322267.md): 从普通用户组中批量移除成员 (目前仅支持移除用户，暂不支持移除部门）。如果应用的通讯录权限范围是“全部员工”，则可将任何成员移出任何用户组。如果应用的通讯录权限范围不是“全部员工”，则仅可将通讯录权限范围中的成员从通讯录权限范围的用户组中移除， [点击了解通讯录权限范围](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+- 事件管理 [获取事件出口 IP](https://feishu.apifox.cn/api-58172848.md): 飞书开放平台向应用配置的回调地址推送事件时，是通过特定的 IP 发送出去的，应用可以通过本接口获取所有相关的 IP 地址。
+- 消息 > 消息管理 [发送消息](https://feishu.apifox.cn/api-58348294.md): 给指定用户或者会话发送消息，支持文本、富文本、可交互的消息卡片、群名片、个人名片、图片、视频、音频、文件、表情包。
+- 消息 > 消息管理 [回复消息](https://feishu.apifox.cn/api-58349897.md): 回复指定消息，支持文本、富文本、卡片、群名片、个人名片、图片、视频、文件等多种消息类型。
+- 消息 > 消息管理 [撤回消息](https://feishu.apifox.cn/api-58350473.md): 机器人撤回机器人自己发送的消息或群主撤回群内消息。
+- 消息 > 消息管理 [查询消息已读信息](https://feishu.apifox.cn/api-58351736.md): 查询消息的已读信息。
+- 消息 > 消息管理 [获取会话历史消息](https://feishu.apifox.cn/api-58352499.md): 获取会话（包括单聊、群组）的历史消息（聊天记录）。
+- 消息 > 消息管理 [获取消息中的资源文件](https://feishu.apifox.cn/api-58352986.md): 获取消息中的资源文件，包括音频，视频，图片和文件，暂不支持表情包资源下载。当前仅支持 100M 以内的资源文件的下载。
+- 消息 > 消息管理 [获取指定消息的内容](https://feishu.apifox.cn/api-58354222.md): 通过 message_id 查询消息内容。
+- 消息 > 消息加急 [发送应用内加急](https://feishu.apifox.cn/api-58365798.md): 对指定消息进行应用内加急。
+- 消息 > 消息加急 [发送短信加急](https://feishu.apifox.cn/api-58366463.md): 对指定消息进行应用内加急与短信加急。
+- 消息 > 消息加急 [发送电话加急](https://feishu.apifox.cn/api-58367145.md): 对指定消息进行应用内加急与电话加急。
+- 消息 > 批量消息 [批量发送消息](https://feishu.apifox.cn/api-9020989.md): 给多个用户或者多个部门发送消息。
+- 消息 > 批量消息 [批量撤回消息](https://feishu.apifox.cn/api-9306301.md): 批量撤回消息
+- 消息 > 批量消息 [查询批量消息推送和阅读人数](https://feishu.apifox.cn/api-9309368.md): 查询批量消息推送和阅读人数
+- 消息 > 批量消息 [查询批量消息整体进度](https://feishu.apifox.cn/api-9310164.md): 查询批量消息整体进度
+- 消息 > 图片信息 [上传图片](https://feishu.apifox.cn/api-9020999.md): 上传图片接口，可以上传 JPEG、PNG、WEBP、GIF、TIFF、BMP、ICO格式图片
+- 消息 > 图片信息 [下载图片](https://feishu.apifox.cn/api-9021000.md): 下载图片资源，只能下载应用自己上传且图片类型为message的图片
+- 消息 > 文件信息 [上传文件](https://feishu.apifox.cn/api-9020997.md): 上传文件，可以上传视频，音频和常见的文件类型
+- 消息 > 文件信息 [下载文件](https://feishu.apifox.cn/api-9020998.md): 下载文件接口，只能下载应用自己上传的文件
+- 消息 > 消息-消息卡片 [更新应用发送的消息卡片](https://feishu.apifox.cn/api-9020992.md): 更新应用已发送的消息卡片内容。
+- 消息 > 消息-消息卡片 [延时更新消息卡片](https://feishu.apifox.cn/api-58370547.md): 用户对消息卡片完成交互操作后，对指定用户更新卡片内容，给与及时反馈。
+- 消息 > 消息-消息卡片 [发送仅特定人可见的消息卡片](https://feishu.apifox.cn/api-9020986.md): 用于机器人在群会话中发送仅指定用户可见的消息卡片。卡片上将展示"仅对你可见"标识。
+- 消息 > 消息-消息卡片 [删除仅特定人可见的消息卡片](https://feishu.apifox.cn/api-9020987.md):  在群会话中删除指定用户可见的临时消息卡片
+- 消息 > 表情回复 [添加消息表情回复](https://feishu.apifox.cn/api-9321089.md): 给指定消息添加指定类型的表情回复（reaction即表情回复，本说明文档统一用“reaction”代称）。
+- 消息 > 表情回复 [删除消息表情回复](https://feishu.apifox.cn/api-9325708.md): 删除指定消息的表情回复（reaction即表情回复，本说明文档统一用“reaction”代称）。
+- 消息 > 表情回复 [获取消息表情回复](https://feishu.apifox.cn/api-9325285.md): 获取指定消息的特定类型表情回复列表（reaction即表情回复，本说明文档统一用“reaction”代称）。
+- 消息 > Pin [Pin 消息](https://feishu.apifox.cn/api-58375782.md): Pin 一条指定的消息。
+- 消息 > Pin [移除 Pin 消息](https://feishu.apifox.cn/api-58376524.md): 移除一条指定消息的 Pin。
+- 消息 > Pin [获取群内 Pin 消息](https://feishu.apifox.cn/api-58377128.md): 获取所在群内指定时间范围内的所有 Pin 消息。
+- 群组 > 群组管理 [创建群](https://feishu.apifox.cn/api-9327300.md): 创建群并设置群头像、群名、群描述等。
+- 群组 > 群组管理 [解散群](https://feishu.apifox.cn/api-9330515.md): 解散群组。
+- 群组 > 群组管理 [更新群信息](https://feishu.apifox.cn/api-9330385.md): 更新群头像、群名称、群描述、群配置、转让群主等。
+- 群组 > 群组管理 [更新群发言权限](https://feishu.apifox.cn/api-9347251.md): 更新群组的发言权限设置，可设置为全员可发言、仅管理员可发言 或 指定用户可发言。
+- 群组 > 群组管理 [获取群信息](https://feishu.apifox.cn/api-9330103.md): 获取群名称、群描述、群头像、群主 ID 等群基本信息。
+- 群组 > 群组管理 [更新群置顶](https://feishu.apifox.cn/api-58380156.md): 更新会话中的群置顶信息，可以将群中的某一条消息，或者群公告置顶显示。
+- 群组 > 群组管理 [撤销群置顶](https://feishu.apifox.cn/api-58380507.md): 撤销会话中的置顶。
+- 群组 > 群组管理 [获取用户或机器人所在的群列表](https://feishu.apifox.cn/api-9330816.md): 获取用户或者机器人所在群列表。
+- 群组 > 群组管理 [搜索对用户或机器人可见的群列表](https://feishu.apifox.cn/api-9330988.md): 搜索对用户或机器人可见的群列表，包括：用户或机器人所在的群、对用户或机器人公开的群。搜索可获得的群信息包括：群ID（chat_id）、群名称、群描述等。
+- 群组 > 群组管理 [获取群成员发言权限](https://feishu.apifox.cn/api-9345980.md): 获取群发言模式、可发言用户名单等
+- 群组 > 群组管理 [获取群分享链接](https://feishu.apifox.cn/api-58381273.md): 获取指定群的分享链接。
+- 群组 > 群成员 [指定群管理员](https://feishu.apifox.cn/api-9356992.md): 将用户或机器人指定为群管理员。
+- 群组 > 群成员 [删除群管理员](https://feishu.apifox.cn/api-9358428.md): 删除指定的群管理员（用户或机器人）。
+- 群组 > 群成员 [将用户或机器人拉入群聊](https://feishu.apifox.cn/api-9020974.md): 将用户或机器人拉入群聊。
+- 群组 > 群成员 [用户或机器人主动加入群聊](https://feishu.apifox.cn/api-9020976.md): 用户或机器人主动加入群聊。
+- 群组 > 群成员 [将用户或机器人移出群聊](https://feishu.apifox.cn/api-9020975.md): 将用户或机器人移出群聊。
+- 群组 > 群成员 [获取群成员列表](https://feishu.apifox.cn/api-9020977.md): 获取用户/机器人所在群的群成员列表。
+- 群组 > 群成员 [判断用户或机器人是否在群里](https://feishu.apifox.cn/api-9020980.md): 根据使用的access_token判断对应的用户或者机器人是否在群里。
+- 群组 > 群公告 [更新群公告信息](https://feishu.apifox.cn/api-9020972.md): 更新会话中的群公告信息，更新公告信息的格式和更新[云文档](https://open.feishu.cn/document/ukTMukTMukTM/uAzM5YjLwMTO24CMzkjN)格式相同。
+- 群组 > 群公告 [获取群公告信息](https://feishu.apifox.cn/api-9020971.md): 获取会话中的群公告信息，公告信息格式与[云文档](https://open.feishu.cn/document/ukTMukTMukTM/uAzM5YjLwMTO24CMzkjN)格式相同。
+- 群组 > 会话标签页 [添加会话标签页](https://feishu.apifox.cn/api-58436862.md): 添加自定义会话标签页。
+- 群组 > 会话标签页 [删除会话标签页](https://feishu.apifox.cn/api-58437714.md): 删除会话标签页。
+- 群组 > 会话标签页 [更新会话标签页](https://feishu.apifox.cn/api-58438104.md): 更新会话标签页。
+- 群组 > 会话标签页 [会话标签页排序](https://feishu.apifox.cn/api-58438488.md): 会话标签页排序。
+- 群组 > 会话标签页 [拉取会话标签页](https://feishu.apifox.cn/api-58438750.md): 拉取会话标签页。
+- 群组 > 群菜单 [添加群菜单](https://feishu.apifox.cn/api-58443842.md): 向群内添加群菜单。
+- 群组 > 群菜单 [删除群菜单。](https://feishu.apifox.cn/api-58445095.md): 删除群内菜单。
+- 群组 > 群菜单 [修改群菜单元信息](https://feishu.apifox.cn/api-58446174.md): 修改某个一级菜单或者二级菜单的元信息。
+- 群组 > 群菜单 [排序群菜单](https://feishu.apifox.cn/api-58446534.md): 给一个群内的一级菜单排序。
+- 群组 > 群菜单 [获取群菜单](https://feishu.apifox.cn/api-58448394.md): 通过群 ID 获取群内菜单。
+- 云文档 > 云空间 > 文件夹 [获取我的空间（root folder）元信息](https://feishu.apifox.cn/api-58450311.md): 该接口用于获取 "我的空间" 的元信息
+- 云文档 > 云空间 > 文件夹 [获取文件夹下的清单](https://feishu.apifox.cn/api-58461012.md): 获取用户云空间中指定文件夹下的文件清单。清单类型包括文件、各种在线文档（文档、电子表格、多维表格、思维笔记）、文件夹和快捷方式。该接口支持分页，但是不会递归的获取子文件夹的清单。
+- 云文档 > 云空间 > 文件夹 [获取文件夹元信息](https://feishu.apifox.cn/api-58466670.md): 该接口用于根据 folderToken 获取该文件夹的元信息。
+- 云文档 > 云空间 > 文件夹 [移动文件](https://feishu.apifox.cn/api-58467744.md): 将文件或者文件夹移动到用户云空间的其他位置。
+- 云文档 > 云空间 > 文件夹 [删除文件](https://feishu.apifox.cn/api-58467868.md): 删除用户在云空间内的文件或者文件夹。文件或者文件夹被删除后，会进入用户回收站里。
+- 云文档 > 云空间 > 文件 > 异步任务状态 [查询异步任务状态](https://feishu.apifox.cn/api-58470210.md): 查询删除文件夹等异步任务的状态信息。
+- 云文档 > 云空间 > 文件 [获取文档元数据](https://feishu.apifox.cn/api-58468161.md): 该接口用于根据 token 获取各类文件的元数据
+- 云文档 > 云空间 > 文件 [新建在线文档](https://feishu.apifox.cn/api-58468350.md): 在用户云空间指定文件夹中创建文档、电子表格或者多维表格。
+- 云文档 > 云空间 > 文件 [复制文件](https://feishu.apifox.cn/api-58468558.md): 将文件复制到用户云空间的其他文件夹中。不支持复制文件夹。
+- 云文档 > 云空间 > 文件 [移动文件 ](https://feishu.apifox.cn/api-58467922.md): 将文件或者文件夹移动到用户云空间的其他位置。
+- 云文档 > 云空间 > 文件 [删除文件 ](https://feishu.apifox.cn/api-58467927.md): 删除用户在云空间内的文件或者文件夹。文件或者文件夹被删除后，会进入用户回收站里。
+- 云文档 > 云空间 > 文件 [获取文件统计信息](https://feishu.apifox.cn/api-58469149.md): 此接口用于获取文件统计信息，包括文档阅读人数、次数和点赞数。
+- 云文档 > 云空间 > 素材 > 分片上传素材 [分片上传素材（预上传）](https://feishu.apifox.cn/api-9809487.md): 发送初始化请求获取上传事务ID和分块策略，目前是以4MB大小进行定长分片。
+- 云文档 > 云空间 > 素材 > 分片上传素材 [分片上传素材（上传分片）](https://feishu.apifox.cn/api-9812512.md): 上传对应的文件块。
+- 云文档 > 云空间 > 素材 > 分片上传素材 [分片上传素材（完成上传）](https://feishu.apifox.cn/api-9824360.md): 触发完成上传。
+- 云文档 > 云空间 > 素材 [上传素材](https://feishu.apifox.cn/api-9799942.md): 将文件、图片、视频等素材文件上传到指定云文档中。素材文件在云空间中不会显示，只会显示在对应云文档中。
+- 云文档 > 云空间 > 素材 [下载素材](https://feishu.apifox.cn/api-9827955.md): 使用该接口可以下载素材。素材表示在各种创作容器里的文件，如Doc文档内的图片，文件均属于素材。支持range下载。
+- 云文档 > 云空间 > 素材 [获取素材临时下载链接](https://feishu.apifox.cn/api-9825479.md): 通过file_token获取素材临时下载链接，链接时效性是24小时，过期失效。
+- 云文档 > 云空间 > 事件 [订阅云文档事件](https://feishu.apifox.cn/api-58475066.md): 该接口仅支持**文档拥有者**订阅自己文档的通知事件，可订阅的文档类型为**旧版文档**、**新版文档**、**电子表格**和**多维表格**。在调用该接口之前请确保正确[配置事件回调网址和订阅事件类型](https://open.feishu.cn/document/ukTMukTMukTM/uUTNz4SN1MjL1UzM#2eb3504a)，事件类型参考[事件列表](https://open.feishu.cn/document/ukTMukTMukTM/uYDNxYjL2QTM24iN0EjN/event-list)。
+- 云文档 > 云空间 > 搜索 [文档搜素](https://feishu.apifox.cn/api-58478983.md): 该接口用于根据搜索条件进行文档搜索。
+- 云文档 > 云空间 > 上传 > 分片上传文件 [分片上传文件（预上传）](https://feishu.apifox.cn/api-9390626.md): 发送初始化请求获取上传事务ID和分块策略，目前是以4MB大小进行定长分片。
+- 云文档 > 云空间 > 上传 > 分片上传文件 [分片上传文件（上传分片）](https://feishu.apifox.cn/api-9394969.md): 上传对应的文件块。
+- 云文档 > 云空间 > 上传 > 分片上传文件 [分片上传文件（完成上传）](https://feishu.apifox.cn/api-9395434.md): 触发完成上传。
+- 云文档 > 云空间 > 上传 [上传文件](https://feishu.apifox.cn/api-9389577.md): 向云空间指定目录下上传一个小文件。
+- 云文档 > 云空间 > 下载 [下载文件](https://feishu.apifox.cn/api-9401084.md): 使用该接口可以下载在云空间目录下的文件（不含飞书文档/表格/思维导图等在线文档）。支持range下载。
+- 云文档 > 云空间 > 导入 [创建导入任务](https://feishu.apifox.cn/api-9851284.md): 创建导入任务。支持导入为 doc、sheet、bitable，参考[导入用户指南](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/import_task/import-user-guide)
+- 云文档 > 云空间 > 导入 [查询导入结果](https://feishu.apifox.cn/api-9851729.md): 根据创建导入任务返回的 ticket 查询导入结果。
+- 云文档 > 云空间 > 导出 [创建导出任务](https://feishu.apifox.cn/api-58482860.md): 创建导出任务，将云文件导出为指定格式的本地文件。该接口为异步接口，需要通过轮询 [查询导出任务结果](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/export_task/get) 接口获取任务结果。
+- 云文档 > 云空间 > 导出 [查询导出任务结果](https://feishu.apifox.cn/api-58483919.md): 根据[创建导出任务](https://open.feishu.cn/ssl::ttdoc//uAjLw4CM/ukTMukTMukTM/reference/drive-v1/export_task/create)的ticket查询导出任务的结果，前提条件需要先调用创建导出任务接口。
+- 云文档 > 云空间 > 导出 [下载导出文件](https://feishu.apifox.cn/api-58484263.md): 根据任务导出结果的token，下载导出文件
+- 云文档 > 云空间 > 文档版本 [创建文档版本](https://feishu.apifox.cn/api-58485218.md): 创建文档版本。
+- 云文档 > 云空间 > 文档版本 [删除文档版本](https://feishu.apifox.cn/api-58485408.md): 删除文档版本。
+- 云文档 > 云空间 > 文档版本 [获取文档版本](https://feishu.apifox.cn/api-58486019.md): 获取文档版本。
+- 云文档 > 云空间 > 文档版本 [获取文档版本列表](https://feishu.apifox.cn/api-58488886.md): 获取文档所有版本。
+- 云文档 > 权限 > 成员 [转移所有者](https://feishu.apifox.cn/api-58491238.md): 该接口用于根据 filetoken 和用户信息转移文件的所有者。
+- 云文档 > 权限 > 成员 [判断当前用户是否有某权限](https://feishu.apifox.cn/api-58491977.md): 该接口用于根据 filetoken 判断当前登录用户是否具有某权限。
+- 云文档 > 权限 > 成员 [获取协作者列表（新版本）](https://feishu.apifox.cn/api-58492228.md): 该接口用于根据 filetoken 查询协作者
+- 云文档 > 权限 > 成员 [获取协作者列表](https://feishu.apifox.cn/api-9020934.md): 该接口用于根据 filetoken 查询协作者，目前包括人("user")和群("chat") 。
+- 云文档 > 权限 > 成员 [增加协作者权限](https://feishu.apifox.cn/api-58493082.md): 该接口用于根据 filetoken 给用户增加文档的权限。
+- 云文档 > 权限 > 成员 [更新协作者权限](https://feishu.apifox.cn/api-9020936.md): 该接口用于根据 filetoken 更新文档协作者的权限。
+- 云文档 > 权限 > 成员 [移除协作者权限](https://feishu.apifox.cn/api-9020935.md): 该接口用于根据 filetoken 移除文档协作者的权限。
+- 云文档 > 权限 > 设置 [获取云文档权限设置](https://feishu.apifox.cn/api-58499700.md): 该接口用于根据 filetoken 获取云文档的权限设置。
+- 云文档 > 权限 > 设置 [更新云文档权限设置](https://feishu.apifox.cn/api-58501048.md): 该接口用于根据 filetoken 更新云文档的权限设置。
+- 云文档 > 评论 [分页获取文档评论](https://feishu.apifox.cn/api-58525592.md): 该接口用于根据文档 token 分页获取文档评论。
+- 云文档 > 评论 [添加评论](https://feishu.apifox.cn/api-9837733.md): 往云文档添加一条全局评论。
+- 云文档 > 评论 [获取评论](https://feishu.apifox.cn/api-9835267.md): 获取云文档中的某条评论。
+- 云文档 > 评论 [更新回复](https://feishu.apifox.cn/api-9844999.md): 更新云文档中的某条回复。
+- 云文档 > 评论 [删除回复](https://feishu.apifox.cn/api-9848012.md): 删除云文档中的某条回复。
+- 云文档 > 评论 [解决/恢复 评论](https://feishu.apifox.cn/api-9848657.md): 解决或恢复云文档中的评论。
+- 云文档 > 文档 > 新版文档 > 文档 [获取文档基本信息](https://feishu.apifox.cn/api-58537812.md): 获取文档最新版本号、标题等
+- 云文档 > 文档 > 新版文档 > 文档 [获取文档纯文本内容](https://feishu.apifox.cn/api-58538009.md): 获取文档的纯文本内容。
+- 云文档 > 文档 > 新版文档 > 文档 [获取文档所有块](https://feishu.apifox.cn/api-58538969.md): 获取文档所有块的富文本内容并分页返回。
+- 云文档 > 文档 > 新版文档 > 文档 [创建文档](https://feishu.apifox.cn/api-58540235.md): 创建新版文档，文档标题和目录可选。
+- 云文档 > 文档 > 新版文档 > 块 [获取块](https://feishu.apifox.cn/api-58541498.md): 获取指定块的富文本内容。
+- 云文档 > 文档 > 新版文档 > 块 [创建块](https://feishu.apifox.cn/api-58543084.md): 指定需要操作的块，为其创建一批子块，并插入到指定位置。如果操作成功，接口将返回新创建子块的富文本内容。
+- 云文档 > 文档 > 新版文档 > 块 [更新块](https://feishu.apifox.cn/api-58546710.md): 更新指定的块。
+- 云文档 > 文档 > 新版文档 > 块 [批量更新块](https://feishu.apifox.cn/api-58548284.md): 批量更新块的富文本内容。
+- 云文档 > 文档 > 新版文档 > 块 [删除块](https://feishu.apifox.cn/api-58549766.md): 指定需要操作的块，删除其指定范围的子块。如果操作成功，接口将返回应用删除操作后的文档版本号。
+- 云文档 > 文档 > 新版文档 > 块 [获取所有子块](https://feishu.apifox.cn/api-58550452.md): 给定一个指定版本的文档，并指定需要操作的块，分页遍历其所有子块富文本内容 。如果不指定版本，则会默认查询最新版本。
+- 云文档 > 文档 > 旧版文档 > 文档 [创建文档](https://feishu.apifox.cn/api-58552088.md): 在使用此接口前，请仔细阅读[文档概述](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs-doc-overview)和[准备接入文档 API](https://open.feishu.cn/document/ukTMukTMukTM/ugzNzUjL4czM14CO3MTN/guide/getting-start)了解文档调用的规则和约束，确保你的文档数据不会丢失或出错。
+- 云文档 > 文档 > 旧版文档 > 内容 [获取文档富文本内容](https://feishu.apifox.cn/api-9855385.md): 
+- 云文档 > 文档 > 旧版文档 > 内容 [获取文档文本内容](https://feishu.apifox.cn/api-9855503.md): 
+- 云文档 > 文档 > 旧版文档 > 内容 [编辑文档内容](https://feishu.apifox.cn/api-58552419.md): 在使用此接口前，请仔细阅读[文档概述](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs-doc-overview)和[准备接入文档 API](https://open.feishu.cn/document/ukTMukTMukTM/ugzNzUjL4czM14CO3MTN/guide/getting-start)了解文档调用的规则和约束，确保你的文档数据不会丢失或出错。
+- 云文档 > 权限 > 权限成员 [增加权限](https://feishu.apifox.cn/api-9020931.md): 该接口用于根据 filetoken 给用户增加文档的权限。
+- 云文档 > 权限 > 权限成员 [判断协作者是否有某权限](https://feishu.apifox.cn/api-9020937.md): 该接口用于根据 filetoken 判断当前登录用户是否具有某权限。
+- 云文档 > 权限 > 权限设置 [获取文档公共设置V2](https://feishu.apifox.cn/api-9020938.md): 该接口用于根据 filetoken 获取文档的公共设置。
+- 云文档 > 权限 > 权限设置 [更新文档公共设置](https://feishu.apifox.cn/api-9020933.md): 该接口用于根据 filetoken 更新文档的公共设置。
+- 云文档 > 权限 [转移拥有者](https://feishu.apifox.cn/api-9020932.md): 该接口用于根据文档信息和用户信息转移文档的所有者。
+- 云文档 > 电子表格 > 表格 [修改电子表格属性](https://feishu.apifox.cn/api-58554017.md): 该接口用于修改电子表格的属性
+- 云文档 > 电子表格 > 表格 [获取电子表格信息](https://feishu.apifox.cn/api-58554121.md): 该接口用于获取电子表格的基础信息。
+- 云文档 > 电子表格 > 表格 [创建表格](https://feishu.apifox.cn/api-58554406.md): 在指定目录下创建表格
+- 云文档 > 电子表格 > 工作表 [查询工作表](https://feishu.apifox.cn/api-58554576.md): 该接口用于通过工作表ID查询工作表属性信息。
+- 云文档 > 电子表格 > 工作表 [获取工作表](https://feishu.apifox.cn/api-58554652.md): 该接口用于获取电子表格下所有工作表及其属性。
+- 云文档 > 电子表格 > 工作表 [操作工作表](https://feishu.apifox.cn/api-58555088.md): 该接口用于根据 spreadsheetToken 操作表格，如增加工作表，复制工作表、删除工作表。
+- 云文档 > 电子表格 > 工作表 [更新工作表属性](https://feishu.apifox.cn/api-58555442.md): 该接口和 [操作工作表](https://open.feishu.cn/document/ukTMukTMukTM/uYTMzUjL2EzM14iNxMTN) 的请求地址相同，但参数不同，调用前请仔细阅读文档。
+- 云文档 > 电子表格 > 行列 [增加行列](https://feishu.apifox.cn/api-9993694.md): 该接口用于根据 spreadsheetToken 和长度，在末尾增加空行/列；单次操作不超过5000行或列。
+- 云文档 > 电子表格 > 行列 [插入行列](https://feishu.apifox.cn/api-9990527.md): 该接口用于根据 spreadsheetToken 和维度信息 插入空行/列。
+- 云文档 > 电子表格 > 行列 [更新行列](https://feishu.apifox.cn/api-9994537.md): 该接口用于根据 spreadsheetToken 和维度信息更新隐藏行列、单元格大小；单次操作不超过5000行或列。
+- 云文档 > 电子表格 > 行列 [移动行列](https://feishu.apifox.cn/api-9976882.md): 该接口用于移动行列，行列被移动到目标位置后，原本在目标位置的行列会对应右移或下移。
+- 云文档 > 电子表格 > 行列 [删除行列](https://feishu.apifox.cn/api-9995422.md): 该接口用于根据 spreadsheetToken 和维度信息删除行/列 。单次删除最大5000行/列。
+- 云文档 > 电子表格 > 单元格 [追加数据](https://feishu.apifox.cn/api-9984621.md): 该接口用于根据 spreadsheetToken 和 range 遇到空行则进行覆盖追加或新增行追加数据。 空行：默认该行第一个格子是空，则认为是空行；单次写入不超过5000行，100列，每个格子不超过5万字符。
+- 云文档 > 电子表格 > 单元格 [插入数据](https://feishu.apifox.cn/api-9982062.md): 该接口用于根据 spreadsheetToken 和 range 向范围之前增加相应数据的行和相应的数据，相当于数组的插入操作；单次写入不超过5000行，100列，每个格子不超过5万字符。
+- 云文档 > 电子表格 > 单元格 [读取单个范围](https://feishu.apifox.cn/api-9996991.md): 该接口用于根据 spreadsheetToken 和 range 读取表格单个范围的值，返回数据限制为10M。
+- 云文档 > 电子表格 > 单元格 [读取多个范围](https://feishu.apifox.cn/api-9997898.md): 该接口用于根据 spreadsheetToken 和 ranges 读取表格多个范围的值，返回数据限制为10M。
+- 云文档 > 电子表格 > 单元格 [向单个范围写入数据](https://feishu.apifox.cn/api-9999405.md): 该接口用于根据 spreadsheetToken 和 range 向单个范围写入数据，若范围内有数据，将被更新覆盖；单次写入不超过5000行，100列，每个格子不超过5万字符。
+- 云文档 > 电子表格 > 单元格 [向多个范围写入数据](https://feishu.apifox.cn/api-10002460.md): 该接口用于根据 spreadsheetToken 和 range 向多个范围写入数据，若范围内有数据，将被更新覆盖；单次写入不超过5000行，100列，每个格子不超过5万字符。
+- 云文档 > 电子表格 > 单元格 [设置单元格样式](https://feishu.apifox.cn/api-10003551.md): 该接口用于根据 spreadsheetToken 、range 和样式信息更新单元格样式；单次写入不超过5000行，100列。
+- 云文档 > 电子表格 > 单元格 [批量设置单元格样式](https://feishu.apifox.cn/api-10040174.md): 该接口用于根据 spreadsheetToken 、range和样式信息 批量更新单元格样式；单次写入不超过5000行，100列。
+- 云文档 > 电子表格 > 单元格 [写入图片](https://feishu.apifox.cn/api-10045991.md): 该接口用于根据 spreadsheetToken 和 range 向单个格子写入图片。
+- 云文档 > 电子表格 > 单元格 [合并单元格](https://feishu.apifox.cn/api-10041866.md): 该接口用于根据 spreadsheetToken 和维度信息合并单元格；单次操作不超过5000行，100列。
+- 云文档 > 电子表格 > 单元格 [拆分单元格](https://feishu.apifox.cn/api-10043880.md): 该接口用于根据 spreadsheetToken 和维度信息拆分单元格；单次操作不超过5000行，100列。
+- 云文档 > 电子表格 > 单元格 [查找单元格](https://feishu.apifox.cn/api-10048318.md): 在指定范围内查找符合查找条件的单元格。
+- 云文档 > 电子表格 > 单元格 [替换单元格](https://feishu.apifox.cn/api-10052264.md): 按照指定的条件查找子表的某个范围内的数据符合条件的单元格并替换值，返回替换成功的单元格位置。一次请求最多允许替换5000个单元格，如果超过请将range缩小范围再操作。请求体中的 range、find、replaccement 字段必填。
+- 云文档 > 电子表格 > 筛选 [获取筛选](https://feishu.apifox.cn/api-10124469.md): 获取子表的详细筛选信息
+- 云文档 > 电子表格 > 筛选 [创建筛选](https://feishu.apifox.cn/api-10313088.md): 在子表内创建筛选。
+- 云文档 > 电子表格 > 筛选 [更新筛选](https://feishu.apifox.cn/api-10314485.md): 更新子表筛选范围中的列筛选条件。
+- 云文档 > 电子表格 > 筛选 [删除筛选](https://feishu.apifox.cn/api-10315096.md): 删除子表的筛选
+- 云文档 > 电子表格 > 筛选视图 > 筛选条件 [创建筛选条件](https://feishu.apifox.cn/api-10731586.md): 在筛选视图的筛选范围的某一列创建筛选条件。
+- 云文档 > 电子表格 > 筛选视图 > 筛选条件 [查询筛选条件](https://feishu.apifox.cn/api-10734583.md): 查询一个筛选视图的所有筛选条件，返回筛选视图的筛选范围内的筛选条件。
+- 云文档 > 电子表格 > 筛选视图 > 筛选条件 [更新筛选条件](https://feishu.apifox.cn/api-10736067.md): 更新筛选视图范围的某列的筛选条件，condition id 即为列的字母号。
+- 云文档 > 电子表格 > 筛选视图 > 筛选条件 [删除筛选条件](https://feishu.apifox.cn/api-10736519.md): 删除筛选视图的筛选范围某一列的筛选条件。
+- 云文档 > 电子表格 > 筛选视图 > 筛选条件 [获取筛选条件](https://feishu.apifox.cn/api-10732476.md): 获取筛选视图某列的筛选条件信息。
+- 云文档 > 电子表格 > 筛选视图 [更新筛选视图](https://feishu.apifox.cn/api-10729751.md): 更新筛选视图的名字或者筛选范围。名字长度不超过100，不能重复即子表内唯一；筛选范围不超过子表的最大范围。
+- 云文档 > 电子表格 > 筛选视图 [获取筛选视图](https://feishu.apifox.cn/api-10723512.md): 获取指定筛选视图 id 的名字和筛选范围。
+- 云文档 > 电子表格 > 筛选视图 [查询筛选视图](https://feishu.apifox.cn/api-10728821.md): 查询子表内所有的筛选视图基本信息，包括 id、name 和 range
+- 云文档 > 电子表格 > 筛选视图 [创建筛选视图](https://feishu.apifox.cn/api-10318418.md): 根据传入的参数创建一个筛选视图。Id 和 名字可选，不填的话会默认生成；range 必填。Id 长度为10，由 0-9、a-z、A-Z 组合生成。名字长度不超过100。单个子表内的筛选视图个数不超过 150。
+- 云文档 > 电子表格 > 筛选视图 [删除筛选视图](https://feishu.apifox.cn/api-10730226.md): 删除指定 id 对应的筛选视图。
+- 云文档 > 电子表格 > 表格操作 [创建表格](https://feishu.apifox.cn/api-9932581.md): 使用该接口可以在指定的目录下创建在线表格。
+- 云文档 > 电子表格 > 表格操作 [获取表格元数据](https://feishu.apifox.cn/api-9937054.md): 该接口用于根据 spreadsheetToken 获取表格元数据。
+- 云文档 > 电子表格 > 表格操作 [更新表格属性](https://feishu.apifox.cn/api-9950748.md): 该接口用于根据 spreadsheetToken 更新表格属性，如更新表格标题。
+- 云文档 > 电子表格 > 表格操作 [操作工作表](https://feishu.apifox.cn/api-9952564.md): 该接口用于根据 spreadsheetToken 操作表格，如增加工作表，复制工作表、删除工作表。
+- 云文档 > 电子表格 > 表格操作 [更新工作表属性](https://feishu.apifox.cn/api-9957850.md): 该接口用于根据 spreadsheetToken 更新工作表属性。
+- 云文档 > 电子表格 > 保护范围 [增加保护范围](https://feishu.apifox.cn/api-10080116.md): 该接口用于根据 spreadsheetToken 和维度信息增加多个保护范围；单次操作不超过5000行或列。
+- 云文档 > 电子表格 > 保护范围 [获取保护范围](https://feishu.apifox.cn/api-10086825.md): 该接口用于根据保护范围ID查询详细的保护行列信息，最多支持同时查询5个ID。
+- 云文档 > 电子表格 > 保护范围 [修改保护范围](https://feishu.apifox.cn/api-10094034.md): 该接口用于根据保护范围ID修改保护范围，单次最多支持同时修改10个ID。
+- 云文档 > 电子表格 > 保护范围 [删除保护范围](https://feishu.apifox.cn/api-10095096.md): 该接口用于根据保护范围ID删除保护范围，最多支持同时删除10个ID。
+- 云文档 > 电子表格 > 数据校验 [设置下拉列表](https://feishu.apifox.cn/api-10112471.md): 该接口根据 spreadsheetToken 、range 和下拉列表属性给单元格设置下拉列表规则；单次设置范围不超过5000行，100列。当一个数据区域中已有数据，支持将有效数据直接转为选项。
+- 云文档 > 电子表格 > 数据校验 [删除下拉列表设置](https://feishu.apifox.cn/api-10115630.md): 该接口根据 spreadsheetToken 、range 移除选定数据范围单元格的下拉列表设置，但保留选项文本。单个删除范围不超过5000单元格。单次请求range最大数量100个。
+- 云文档 > 电子表格 > 数据校验 [更新下拉列表设置](https://feishu.apifox.cn/api-10120428.md): 该接口根据 spreadsheetToken 、sheetId、dataValidationId 更新下拉列表的属性。
+- 云文档 > 电子表格 > 数据校验 [查询下拉列表设置](https://feishu.apifox.cn/api-10122368.md): 该接口根据 spreadsheetToken 、range 查询range内的下拉列表设置信息；单次查询范围不超过5000行，100列。
+- 云文档 > 电子表格 > 条件格式 [创建条件格式](https://feishu.apifox.cn/api-10060470.md): 该接口用于创建新的条件格式，单次最多支持增加10个条件格式，每个条件格式的设置会返回成功或者失败，失败的情况包括各种参数的校验。
+- 云文档 > 电子表格 > 条件格式 [获取条件格式](https://feishu.apifox.cn/api-10061874.md): 该接口用于根据sheetId查询详细的条件格式信息，最多支持同时查询10个sheetId。
+- 云文档 > 电子表格 > 条件格式 [更新条件格式](https://feishu.apifox.cn/api-10071938.md): 该接口用于更新已有的条件格式，单次最多支持更新10个条件格式，每个条件格式的更新会返回成功或者失败，失败的情况包括各种参数的校验。
+- 云文档 > 电子表格 > 条件格式 [删除条件格式](https://feishu.apifox.cn/api-10075429.md): 该接口用于删除已有的条件格式，单次最多支持删除10个条件格式，每个条件格式的删除会返回成功或者失败，失败的情况包括各种参数的校验。
+- 云文档 > 电子表格 > 浮动图片 [创建浮动图片](https://feishu.apifox.cn/api-10744164.md): 根据传入的参数创建一张浮动图片。Float_image_token （上传图片至表格后得到）和range（只支持一个单元格） 必填。Float_image_id 可选，不填的话会默认生成，长度为10，由 0-9、a-z、A-Z 组合生成。表格内不重复的图片（浮动图片+单元格图片）总数不超过4000。width 和 height 为图片展示的宽高，可选，不填的话会使用图片的真实宽高。offset_x 和 offset_y 为图片左上角距离所在单元格左上角的偏移，可选，默认为 0。
+- 云文档 > 电子表格 > 浮动图片 [获取浮动图片](https://feishu.apifox.cn/api-10746082.md): 根据 float_image_id 获取对应浮动图片的信息。
+- 云文档 > 电子表格 > 浮动图片 [查询浮动图片](https://feishu.apifox.cn/api-10746310.md): 返回子表内所有的浮动图片信息。
+- 云文档 > 电子表格 > 浮动图片 [更新浮动图片](https://feishu.apifox.cn/api-10749932.md): 更新已有的浮动图片位置和宽高，包括 range、width、height、offset_x 和 offset_y，不包括 float_image_id 和 float_image_token。
+- 云文档 > 电子表格 > 浮动图片 [删除浮动图片](https://feishu.apifox.cn/api-10750502.md): 删除 float_image_id 对应的浮动图片。
+- 云文档 > API参考 > 历史文档（不建议） [获取文档中的电子表格的元数据](https://feishu.apifox.cn/api-9927616.md): 该接口用于根据 docToken 获取文档中的电子表格的元数据。
+- 云文档 > API参考 [获取文档元信息](https://feishu.apifox.cn/api-9926435.md): 该接口用于根据 docToken 获取元数据。
+- 云文档 > 多维表格 > 多维表格 [获取多维表格元数据](https://feishu.apifox.cn/api-10753711.md): 通过 app_token 获取多维表格元数据
+- 云文档 > 多维表格 > 多维表格 [更新多维表格元数据](https://feishu.apifox.cn/api-58952482.md): 通过 app_token 更新多维表格元数据
+- 云文档 > 多维表格 > 数据表 [更新数据表](https://feishu.apifox.cn/api-58953650.md): 该接口用于更新数据表的基本信息，包括数据表的名称等。
+- 云文档 > 多维表格 > 数据表 [列出数据表](https://feishu.apifox.cn/api-9020925.md): 根据 app_token，获取多维表格下的所有数据表
+- 云文档 > 多维表格 > 数据表 [新增数据表](https://feishu.apifox.cn/api-9020926.md): 新增一个数据表
+- 云文档 > 多维表格 > 数据表 [新增多个数据表](https://feishu.apifox.cn/api-9020927.md): 新增多个数据表
+- 云文档 > 多维表格 > 数据表 [删除一个数据表](https://feishu.apifox.cn/api-9020928.md): 删除一个数据表
+- 云文档 > 多维表格 > 数据表 [删除多个数据表](https://feishu.apifox.cn/api-9020929.md): 删除多个数据表。
+- 云文档 > 多维表格 > 仪表盘 [复制仪表盘](https://feishu.apifox.cn/api-58954090.md): 该接口用于根据现有仪表盘复制出新的仪表盘
+- 云文档 > 多维表格 > 仪表盘 [列出仪表盘](https://feishu.apifox.cn/api-58954319.md): 根据 app_token，获取多维表格下的所有仪表盘
+- 云文档 > 多维表格 > 视图 [更新视图](https://feishu.apifox.cn/api-58955066.md): 该接口用于增量修改视图信息
+- 云文档 > 多维表格 > 视图 [检索视图](https://feishu.apifox.cn/api-58955123.md): 该接口根据 view_id 检索现有视图
+- 云文档 > 多维表格 > 视图 [列出视图](https://feishu.apifox.cn/api-9020922.md): 根据 app_token 和 table_id，获取数据表的所有视图
+- 云文档 > 多维表格 > 视图 [新增视图](https://feishu.apifox.cn/api-9020923.md): 在数据表中新增一个视图
+- 云文档 > 多维表格 > 视图 [删除视图](https://feishu.apifox.cn/api-9020924.md): 删除数据表中的视图
+- 云文档 > 多维表格 > 表单 [更新表单元数据](https://feishu.apifox.cn/api-58955559.md): 该接口用于更新表单中的元数据项
+- 云文档 > 多维表格 > 表单 [获取表单元数据](https://feishu.apifox.cn/api-58956188.md): 获取表单的所有元数据项
+- 云文档 > 多维表格 > 表单 [更新表单问题](https://feishu.apifox.cn/api-58957318.md): 该接口用于更新表单中的问题项
+- 云文档 > 多维表格 > 表单 [列出表单问题](https://feishu.apifox.cn/api-58958068.md): 列出表单的所有问题项
+- 云文档 > 多维表格 > 记录 [检索记录](https://feishu.apifox.cn/api-9020911.md): 该接口用于根据 record_id 的值检索现有记录
+- 云文档 > 多维表格 > 记录 [列出记录](https://feishu.apifox.cn/api-9020910.md): 该接口用于列出数据表中的现有记录，单次最多列出 500 行记录，支持分页获取。
+- 云文档 > 多维表格 > 记录 [新增记录](https://feishu.apifox.cn/api-9020912.md): 该接口用于在数据表中新增一条记录
+- 云文档 > 多维表格 > 记录 [更新记录](https://feishu.apifox.cn/api-9020914.md): 该接口用于更新数据表中的一条记录
+- 云文档 > 多维表格 > 记录 [删除记录](https://feishu.apifox.cn/api-9020916.md): 该接口用于删除数据表中的一条记录
+- 云文档 > 多维表格 > 记录 [新增多条记录](https://feishu.apifox.cn/api-9020913.md): 该接口用于在数据表中新增多条记录，单次调用最多新增 500 条记录。
+- 云文档 > 多维表格 > 记录 [更新多条记录](https://feishu.apifox.cn/api-9020915.md): 该接口用于更新数据表中的多条记录，单次调用最多更新 500 条记录。
+- 云文档 > 多维表格 > 记录 [删除多条记录](https://feishu.apifox.cn/api-9020917.md): 该接口用于删除数据表中现有的多条记录
+- 云文档 > 多维表格 > 字段 [列出字段](https://feishu.apifox.cn/api-9020918.md): 根据 app_token 和 table_id，获取数据表的所有字段
+- 云文档 > 多维表格 > 字段 [新增字段](https://feishu.apifox.cn/api-9020919.md): 该接口用于在数据表中新增一个字段
+- 云文档 > 多维表格 > 字段 [更新字段](https://feishu.apifox.cn/api-9020920.md): 该接口用于在数据表中更新一个字段
+- 云文档 > 多维表格 > 字段 [删除字段](https://feishu.apifox.cn/api-9020921.md): 该接口用于在数据表中删除一个字段
+- 云文档 > 多维表格 > 高级权限 > 自定义角色 [列出自定义角色](https://feishu.apifox.cn/api-58961268.md): 列出自定义角色
+- 云文档 > 多维表格 > 高级权限 > 自定义角色 [新增自定义角色](https://feishu.apifox.cn/api-58961961.md): 新增自定义角色
+- 云文档 > 多维表格 > 高级权限 > 自定义角色 [删除自定义角色](https://feishu.apifox.cn/api-58962762.md): 删除自定义角色
+- 云文档 > 多维表格 > 高级权限 > 自定义角色 [更新自定义角色](https://feishu.apifox.cn/api-58963075.md): 更新自定义角色
+- 云文档 > 多维表格 > 高级权限 > 协作者 [批量删除协作者](https://feishu.apifox.cn/api-58963324.md): 批量删除自定义角色的协作者
+- 云文档 > 多维表格 > 高级权限 > 协作者 [批量新增协作者](https://feishu.apifox.cn/api-58963532.md): 批量新增自定义角色的协作者
+- 云文档 > 多维表格 > 高级权限 > 协作者 [列出协作者](https://feishu.apifox.cn/api-58963762.md): 列出自定义角色的协作者
+- 云文档 > 多维表格 > 高级权限 > 协作者 [新增协作者](https://feishu.apifox.cn/api-58963951.md): 新增自定义角色的协作者
+- 云文档 > 多维表格 > 高级权限 > 协作者 [删除协作者](https://feishu.apifox.cn/api-58964039.md): ### 错误码
+- 云文档 > 知识库 > 知识空间 [创建知识空间](https://feishu.apifox.cn/api-10829904.md): 此接口用于创建知识空间
+- 云文档 > 知识库 > 知识空间 [获取知识空间列表](https://feishu.apifox.cn/api-10831807.md): 此接口用于获取有权限访问的知识空间列表。
+- 云文档 > 知识库 > 知识空间 [获取知识空间信息](https://feishu.apifox.cn/api-10833909.md): 此接口用于根据知识空间ID来查询知识空间的信息。
+- 云文档 > 知识库 > 空间成员 [删除知识空间成员](https://feishu.apifox.cn/api-10836482.md): 此接口用于删除知识空间成员或管理员。
+- 云文档 > 知识库 > 空间成员 [添加知识空间成员](https://feishu.apifox.cn/api-10836568.md): 添加知识空间成员或管理员。
+- 云文档 > 知识库 > 空间设置 [更新知识空间设置](https://feishu.apifox.cn/api-10839276.md): 根据space_id更新知识空间公共设置
+- 云文档 > 知识库 > 节点 [创建知识空间节点](https://feishu.apifox.cn/api-10843140.md): 此接口用于在知识节点里创建[节点](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/wiki-overview)到指定位置。
+- 云文档 > 知识库 > 节点 [获取知识空间节点信息](https://feishu.apifox.cn/api-10845984.md): 获取知识空间节点信息
+- 云文档 > 知识库 > 节点 [获取知识空间子节点列表](https://feishu.apifox.cn/api-10843535.md): 此接口用于分页获取Wiki节点的子节点列表。
+- 云文档 > 知识库 > 节点 [移动知识空间节点](https://feishu.apifox.cn/api-10849212.md): 此方法用于在Wiki内移动节点，支持跨知识空间移动。如果有子节点，会携带子节点一起移动。
+- 云文档 > 知识库 > 节点 [更新知识空间节点标题](https://feishu.apifox.cn/api-58966767.md): 此接口用于更新节点标题
+- 云文档 > 知识库 > 节点 [创建知识空间节点副本](https://feishu.apifox.cn/api-58967150.md): 此接口用于在知识空间创建节点副本到指定位置。
+- 云文档 > 知识库 > 任务 [获取任务结果](https://feishu.apifox.cn/api-10854730.md): 该方法用于获取wiki异步任务的结果
+- 云文档 > 知识库 > 云文档 [移动云空间文档至知识空间](https://feishu.apifox.cn/api-58967746.md): 该接口允许移动云空间文档至知识空间，并挂载在指定位置
+- 云文档 > 知识库 > 云文档 [获取任务结果](https://feishu.apifox.cn/api-58967830.md): 该方法用于获取wiki异步任务的结果
+- 云文档 > 知识库 > 搜索 Wiki [搜索 Wiki](https://feishu.apifox.cn/api-58968199.md): 搜索 Wiki，用户通过关键词查询 Wiki，只能查找自己可见的 wiki
+- 云文档 > 云文档助手 > 订阅 [获取订阅状态](https://feishu.apifox.cn/api-58968650.md): 根据订阅ID获取该订阅的状态
+- 云文档 > 云文档助手 > 订阅 [创建订阅](https://feishu.apifox.cn/api-58969239.md): 订阅文档中的变更事件，当前支持文档评论订阅，订阅后文档评论更新会有“云文档助手”推送给订阅的用户
+- 云文档 > 云文档助手 > 订阅 [更新订阅状态](https://feishu.apifox.cn/api-58969383.md): 根据订阅ID更新订阅状态
+- 日历 > 日历管理 [获取主日历](https://feishu.apifox.cn/api-10871822.md): 获取当前身份的主日历信息。
+- 日历 > 日历管理 [创建共享日历](https://feishu.apifox.cn/api-9020958.md): 该接口用于为当前身份（应用 / 用户）创建一个共享日历。
+- 日历 > 日历管理 [删除共享日历](https://feishu.apifox.cn/api-9020959.md): 该接口用于以当前身份（应用 / 用户）删除一个共享日历。
+- 日历 > 日历管理 [查询主日历信息](https://feishu.apifox.cn/api-59131053.md): 获取当前身份的主日历信息。
+- 日历 > 日历管理 [查询主日历忙闲信息](https://feishu.apifox.cn/api-59131583.md): 查询用户主日历或会议室的忙闲信息。
+- 日历 > 日历管理 [查询日历信息](https://feishu.apifox.cn/api-10874688.md): 该接口用于以当前身份（应用 / 用户）根据日历 ID 获取日历信息。
+- 日历 > 日历管理 [查询日历列表](https://feishu.apifox.cn/api-9020961.md): 该接口用于分页获得当前身份（应用 / 用户）的日历列表。
+- 日历 > 日历管理 [更新日历](https://feishu.apifox.cn/api-9020962.md): 该接口用于以当前身份（应用 / 用户）修改日历信息。
+- 日历 > 日历管理 [搜索日历](https://feishu.apifox.cn/api-9020963.md): 该接口用于通过关键字查询公共日历或用户主日历。
+- 日历 > 日历管理 [订阅日历](https://feishu.apifox.cn/api-9020964.md): 该接口用于以当前身份（应用 / 用户）订阅某个日历。
+- 日历 > 日历管理 [取消订阅日历](https://feishu.apifox.cn/api-9020965.md): 该接口用于以当前身份（应用 / 用户）取消对某日历的订阅状态。
+- 日历 > 日历管理 [订阅日历变更事件](https://feishu.apifox.cn/api-9020966.md): 该接口用于以用户身份订阅当前身份下日历列表中的所有日历变更。
+- 日历 > 日历管理 [取消订阅日历变更事件](https://feishu.apifox.cn/api-59133638.md): 该接口用于以用户身份取消订阅当前身份下日历列表中的日历变更事件。
+- 日历 > 日历访问控制 [取消订阅日历访问控制变更事件](https://feishu.apifox.cn/api-59135826.md): 该接口用于以用户身份取消订阅指定日历下的日历成员变更事件。
+- 日历 > 日历访问控制 [创建访问控制](https://feishu.apifox.cn/api-9020967.md): 该接口用于以当前身份（应用 / 用户）给日历添加访问控制权限，即日历成员。
+- 日历 > 日历访问控制 [删除访问控制](https://feishu.apifox.cn/api-9020968.md): 该接口用于以当前身份（应用 / 用户）删除日历的控制权限，即日历成员。
+- 日历 > 日历访问控制 [获取访问控制列表](https://feishu.apifox.cn/api-9020969.md): 该接口用于以当前身份（应用 / 用户）获取日历的控制权限列表。
+- 日历 > 日历访问控制 [订阅日历访问控制变更事件](https://feishu.apifox.cn/api-9020970.md): 该接口用于以用户身份订阅指定日历下的日历成员变更事件。
+- 日历 > 日程管理 [创建日程](https://feishu.apifox.cn/api-9020951.md): 该接口用于以当前身份（应用 / 用户）在日历上创建一个日程。
+- 日历 > 日程管理 [删除日程](https://feishu.apifox.cn/api-9020952.md): 该接口用于以当前身份（应用 / 用户）删除日历上的一个日程。
+- 日历 > 日程管理 [更新日程](https://feishu.apifox.cn/api-9020955.md): 该接口用于以当前身份（应用 / 用户）更新日历上的一个日程。
+- 日历 > 日程管理 [获取日程](https://feishu.apifox.cn/api-9020953.md): 该接口用于以当前身份（应用 / 用户）获取日历上的一个日程。身份由 Header Authorization 的 Token 类型决定。
+- 日历 > 日程管理 [获取日程列表](https://feishu.apifox.cn/api-9020954.md): 该接口用于以当前身份（应用 / 用户）获取日历下的日程列表。身份由 Header Authorization 的 Token 类型决定。
+- 日历 > 日程管理 [搜索日程](https://feishu.apifox.cn/api-9020956.md): 该接口用于以用户身份搜索某日历下的相关日程。
+- 日历 > 日程管理 [订阅日程变更事件](https://feishu.apifox.cn/api-9020957.md): 该接口用于以用户身份订阅指定日历下的日程变更事件。
+- 日历 > 日程管理 [取消订阅日程变更事件](https://feishu.apifox.cn/api-59137287.md): 该接口用于以用户身份取消订阅指定日历下的日程变更事件。
+- 日历 > 请假日程管理 [创建请假日程](https://feishu.apifox.cn/api-9020944.md): 为指定用户创建一个请假日程，可以是一个普通请假日程，也可以是一个全天日程。创建请假日程后，会在相应时间内，在用户个人签名页展示请假信息。
+- 日历 > 请假日程管理 [删除请假日程](https://feishu.apifox.cn/api-9020945.md): 删除一个指定的请假日程，请假日程删除，用户个人签名页的请假信息也会消失。一个应用只能删除自己创建的请假日程。
+- 日历 > 会议室日程管理 [查询会议室日程主题和会议详情](https://feishu.apifox.cn/api-59137884.md): 通过日程的Uid和Original time，查询会议室日程主题。
+- 日历 > 会议室日程管理 [查询会议室忙闲](https://feishu.apifox.cn/api-59137925.md): 该接口用于获取指定会议室的忙闲日程实例列表。非重复日程只有唯一实例；重复日程可能存在多个实例，依据重复规则和时间范围扩展。
+- 日历 > 会议室日程管理 [回复会议室日程实例](https://feishu.apifox.cn/api-59137959.md): 该接口用于回复会议室日程实例，包括未签到释放和提前结束释放。
+- 日历 > 日程参与人 [获取日程参与群成员列表](https://feishu.apifox.cn/api-59138443.md): 获取日程的群参与人的群成员列表。
+- 日历 > 日程参与人 [添加日程参与人](https://feishu.apifox.cn/api-9020948.md): 批量给日程添加参与人。
+- 日历 > 日程参与人 [获取日程参与人列表](https://feishu.apifox.cn/api-9020949.md): 获取日程的参与人列表，若参与者列表中有群组，请使用 [获取参与人群成员列表]
+- 日历 > 日程参与人 [删除日程参与人](https://feishu.apifox.cn/api-9020950.md): 批量删除日程的参与人。
+- 日历 > 同步到本地日历 [生成 CalDAV 配置](https://feishu.apifox.cn/api-9020943.md): 用于为当前用户生成一个CalDAV账号密码，用于将飞书日历信息同步到本地设备日历。
+- 日历 > 同步 Exchange 日历信息 [将 Exchange 账户绑定到飞书账户](https://feishu.apifox.cn/api-10928757.md): 本接口将Exchange账户绑定到飞书账户，进而支持Exchange日历的导入
+- 日历 > 同步 Exchange 日历信息 [解除 Exchange 账户绑定](https://feishu.apifox.cn/api-10929020.md): 本接口解除Exchange账户和飞书账户的绑定关系，Exchange账户解除绑定后才能绑定其他飞书账户
+- 日历 > 同步 Exchange 日历信息 [查询 Exchange 账户的绑定状态](https://feishu.apifox.cn/api-10928893.md): 本接口获取Exchange账户的绑定状态，包括exchange日历是否同步完成。
+- 视频会议 > 预约 [预约会议](https://feishu.apifox.cn/api-9020887.md): 创建一个会议预约。
+- 视频会议 > 预约 [删除预约](https://feishu.apifox.cn/api-9020889.md): 删除一个预约
+- 视频会议 > 预约 [更新预约](https://feishu.apifox.cn/api-9020888.md): 更新一个预约
+- 视频会议 > 预约 [获取预约](https://feishu.apifox.cn/api-9020890.md): 获取一个预约的详情
+- 视频会议 > 预约 [获取活跃会议](https://feishu.apifox.cn/api-9020891.md): 获取一个预约的当前活跃会议
+- 视频会议 > 会议 [邀请参会人](https://feishu.apifox.cn/api-9020884.md): 邀请参会人进入会议
+- 视频会议 > 会议 [移除参会人](https://feishu.apifox.cn/api-10941451.md): 将参会人从会议中移除
+- 视频会议 > 会议 [设置主持人](https://feishu.apifox.cn/api-9020885.md): 设置会议的主持人
+- 视频会议 > 会议 [结束会议](https://feishu.apifox.cn/api-9020886.md): 结束一个进行中的会议
+- 视频会议 > 会议 [获取会议详情](https://feishu.apifox.cn/api-9020883.md): 获取一个会议的详细数据
+- 视频会议 > 会议 [获取与会议号相关联的会议列表](https://feishu.apifox.cn/api-10939723.md): 获取指定时间范围（90天内)会议号关联的会议简要信息列表
+- 视频会议 > 录制 [开始录制](https://feishu.apifox.cn/api-9020879.md): 在会议中开始录制。
+- 视频会议 > 录制 [停止录制](https://feishu.apifox.cn/api-9020880.md): 在会议中停止录制。
+- 视频会议 > 录制 [获取录制文件](https://feishu.apifox.cn/api-9020881.md): 获取一个会议的录制文件。
+- 视频会议 > 录制 [授权录制文件](https://feishu.apifox.cn/api-9020882.md): 将一个会议的录制文件授权给组织、用户或公开到公网
+- 视频会议 > 会议报告 [获取会议报告](https://feishu.apifox.cn/api-9020877.md): 获取一段时间内组织的每日会议使用报告。
+- 视频会议 > 会议报告 [获取top用户列表](https://feishu.apifox.cn/api-9020878.md): 获取一段时间内组织内会议使用的top用户列表。
+- 视频会议 > 导出 [导出会议明细](https://feishu.apifox.cn/api-59146993.md): 导出会议明细，具体权限要求请参考资源介绍。
+- 视频会议 > 导出 [导出参会人明细](https://feishu.apifox.cn/api-59147156.md): 导出某个会议的参会人详情列表，具体权限要求请参考「资源介绍」。
+- 视频会议 > 导出 [导出参会人会议质量数据](https://feishu.apifox.cn/api-59147304.md): 导出某场会议某个参会人的音视频&共享质量数据，具体权限要求请参考「资源介绍」。
+- 视频会议 > 导出 [导出会议室预定数据](https://feishu.apifox.cn/api-59147437.md): 导出会议室预定数据，具体权限要求请参考「资源介绍」。
+- 视频会议 > 导出 [查询导出任务结果](https://feishu.apifox.cn/api-59147598.md): 查看异步导出的进度。
+- 视频会议 > 导出 [下载导出文件](https://feishu.apifox.cn/api-59147638.md): 下载导出文件。
+- 视频会议 > 会议室层级 [创建会议室层级](https://feishu.apifox.cn/api-59147948.md): ### 错误码
+- 视频会议 > 会议室层级 [删除会议室层级](https://feishu.apifox.cn/api-59148592.md): 该接口可以用来删除某个会议室层级。
+- 视频会议 > 会议室层级 [更新会议室层级](https://feishu.apifox.cn/api-59148932.md): 该接口可以用来更新某个会议室层级的信息。
+- 视频会议 > 会议室层级 [查询会议室层级详情](https://feishu.apifox.cn/api-59149020.md): 该接口可以使用会议室层级 ID 查询会议室层级详情。
+- 视频会议 > 会议室层级 [批量查询会议室层级详情](https://feishu.apifox.cn/api-59149247.md): 该接口可以使用会议室层级 ID 批量查询会议室层级详情。
+- 视频会议 > 会议室层级 [查询会议室层级列表](https://feishu.apifox.cn/api-59149714.md): 该接口用来查询某个会议室层级下的子层级列表。
+- 视频会议 > 会议室层级 [搜索会议室层级](https://feishu.apifox.cn/api-59150135.md): 该接口可以用来搜索会议室层级，支持使用自定义会议室层级 ID 进行查询。
+- 视频会议 > 会议室管理 [创建会议室](https://feishu.apifox.cn/api-59151161.md): 该接口用于创建会议室
+- 视频会议 > 会议室管理 [删除会议室](https://feishu.apifox.cn/api-59151297.md): ### 错误码
+- 视频会议 > 会议室管理 [更新会议室](https://feishu.apifox.cn/api-59151404.md): 该接口可以用来更新某个会议室的信息
+- 视频会议 > 会议室管理 [查询会议室详情](https://feishu.apifox.cn/api-59151576.md): 该接口可以使用会议室ID查询会议室详情
+- 视频会议 > 会议室管理 [批量查询会议室详情](https://feishu.apifox.cn/api-59151742.md): 该接口可以使用会议室ID批量查询会议室详情
+- 视频会议 > 会议室管理 [查询会议室列表](https://feishu.apifox.cn/api-59153519.md): 该接口可以用来查询某个会议室层级下会议室列表
+- 视频会议 > 会议室管理 [搜索会议室](https://feishu.apifox.cn/api-59153670.md): 该接口可以用来搜索会议室，支持使用关键词进行搜索，也支持使用自定义会议室ID进行查询
+- 视频会议 > 会议室配置 [查询会议室配置](https://feishu.apifox.cn/api-59155876.md): 该接口可以用来查询某个会议层级范围下或者某个会议室的配置
+- 视频会议 > 会议室配置 [设置会议室配置](https://feishu.apifox.cn/api-59160954.md): 该接口可以用来设置某个会议层级范围下或者某个会议室的配置
+- 视频会议 > 会议室配置 [获取会议室预定范围](https://feishu.apifox.cn/api-59161263.md): 获取会议室预定范围。
+- 视频会议 > 会议室配置 [更新会议室预定范围](https://feishu.apifox.cn/api-59161635.md): 更新会议室预定范围。
+- 考勤打卡 > 考勤班次 [按名称查询班次](https://feishu.apifox.cn/api-11009905.md): ### 错误码
+- 考勤打卡 > 考勤班次 [删除班次](https://feishu.apifox.cn/api-9020801.md): 通过班次 ID 删除班次。
+- 考勤打卡 > 考勤班次 [创建班次](https://feishu.apifox.cn/api-9020800.md): 班次是描述一次考勤任务时间规则的统称，比如一天打多少次卡，每次卡的上下班时间，晚到多长时间算迟到，晚到多长时间算缺卡等。
+- 考勤打卡 > 考勤班次 [按 ID 查询班次](https://feishu.apifox.cn/api-59163508.md): 通过班次 ID 获取班次详情。
+- 考勤打卡 > 考勤班次 [查询所有班次](https://feishu.apifox.cn/api-59166439.md): 翻页获取所有班次列表。
+- 考勤打卡 > 考勤组管理 [创建或修改考勤组](https://feishu.apifox.cn/api-9020797.md): 考勤组，是对部门或者员工在某个特定场所及特定时间段内的出勤情况（包括上下班、迟到、早退、病假、婚假、丧假、公休、工作时间、加班情况等）的一种规则设定。
+- 考勤打卡 > 考勤组管理 [删除考勤组](https://feishu.apifox.cn/api-9020798.md): 通过班次 ID 删除班次。
+- 考勤打卡 > 考勤组管理 [按 ID 查询考勤组](https://feishu.apifox.cn/api-9020799.md): 通过考勤组 ID 获取考勤组详情。
+- 考勤打卡 > 考勤组管理 [按名称查询考勤组](https://feishu.apifox.cn/api-10999787.md): 按考勤组名称查询考勤组摘要信息。查询条件支持名称精确匹配和模糊匹配两种方式。查询结果按考勤组修改时间 desc 排序，且最大记录数为 10 条。
+- 考勤打卡 > 考勤组管理 [查询所有考勤组](https://feishu.apifox.cn/api-59167629.md): 翻页获取所有考勤组列表。
+- 考勤打卡 > 考勤排班 [查询班表信息](https://feishu.apifox.cn/api-9020781.md): 支持查询多个用户的排班情况，查询的时间跨度不能超过 30 天。
+- 考勤打卡 > 考勤排班 [创建或修改班表](https://feishu.apifox.cn/api-9020787.md): 班表是用来描述考勤组内人员每天按哪个班次进行上班。目前班表支持按一个整月对一位或多位人员进行排班。
+- 考勤打卡 > 考勤统计 [查询统计表头](https://feishu.apifox.cn/api-9020778.md): 查询考勤统计支持的日度统计或月度统计的统计表头。
+- 考勤打卡 > 考勤统计 [更新统计设置](https://feishu.apifox.cn/api-9020780.md): 查询开发者定制的日度统计或月度统计的统计报表表头设置信息。
+- 考勤打卡 > 考勤统计 [查询统计数据](https://feishu.apifox.cn/api-9020777.md): 查询日度统计或月度统计的统计数据。
+- 考勤打卡 > 考勤统计 [查询统计设置](https://feishu.apifox.cn/api-59170887.md): 查询开发者定制的日度统计或月度统计的统计报表表头设置信息。
+- 考勤打卡 > 假勤审批 [获取用户审批通过数据](https://feishu.apifox.cn/api-9020788.md): 获取员工在某段时间内的请假、加班、外出和出差四种审批的通过数据。
+- 考勤打卡 > 假勤审批 [通知审批状态更新](https://feishu.apifox.cn/api-9020792.md): 对于只使用飞书考勤系统而未使用飞书审批系统的企业，可以通过该接口更新写入飞书考勤系统中的三方系统审批状态，例如请假、加班、外出、出差、补卡等审批，状态包括通过、不通过、撤销等。
+- 考勤打卡 > 假勤审批 [写入审批结果](https://feishu.apifox.cn/api-9020789.md): 由于部分企业使用的是自己的审批系统，而不是飞书审批系统，因此员工的请假、加班等数据无法流入到飞书考勤系统中，导致员工在请假时间段内依然收到打卡提醒，并且被记为缺卡。
+- 考勤打卡 > 考勤补卡 [获取可补卡时间](https://feishu.apifox.cn/api-9020790.md): 获取用户某天可以补的第几次上 / 下班卡的时间。
+- 考勤打卡 > 考勤补卡 [获取补卡记录](https://feishu.apifox.cn/api-9020786.md): 获取授权内员工的补卡记录。
+- 考勤打卡 > 考勤补卡 [通知补卡审批发起](https://feishu.apifox.cn/api-9020791.md): 对于只使用飞书考勤系统而未使用飞书审批系统的企业，可以通过该接口，将在三方审批系统中发起的补卡审批数据，写入到飞书考勤系统中。
+- 考勤打卡 > 打卡信息管理 [批量查询打卡流水](https://feishu.apifox.cn/api-9020783.md): 批量查询授权内员工的实际打卡流水记录。例如，企业给一个员工设定的班次是上午 9 点和下午 6 点各打一次上下班卡，但是该员工在这期间打了多次卡，该接口会把所有的打卡记录都返回。
+- 考勤打卡 > 打卡信息管理 [查询打卡流水](https://feishu.apifox.cn/api-9020785.md): 通过打卡记录 ID 获取用户的打卡流水记录。
+- 考勤打卡 > 打卡信息管理 [获取打卡结果](https://feishu.apifox.cn/api-9020782.md): 获取企业内员工的实际打卡结果，包括上班打卡结果和下班打卡结果。
+- 考勤打卡 > 打卡信息管理 [导入打卡流水](https://feishu.apifox.cn/api-9020784.md): 导入授权内员工的打卡流水记录。导入后，会根据员工所在的考勤组班次规则，计算最终的打卡状态与结果。
+- 考勤打卡 > 考勤用户管理 [修改用户人脸识别信息](https://feishu.apifox.cn/api-59173689.md): 修改授权内员工的用户设置信息，包括人脸照片文件 ID。
+- 考勤打卡 > 考勤用户管理 [批量查询用户人脸识别信息](https://feishu.apifox.cn/api-59173770.md): 批量查询授权内员工的用户设置信息，包括人脸照片文件 ID、人脸照片更新时间。
+- 考勤打卡 > 考勤用户管理 [上传用户人脸识别照片](https://feishu.apifox.cn/api-59179593.md): 上传文件并获取文件 ID，可用于“修改用户设置”接口中的 face_key 参数。
+- 考勤打卡 > 考勤用户管理 [下载用户人脸识别照片](https://feishu.apifox.cn/api-59179620.md): 通过文件 ID 下载指定的文件。
+- 审批 > 原生审批定义 [创建审批定义](https://feishu.apifox.cn/api-9020746.md): 用于通过接口创建简单的审批定义，可以灵活指定定义的基础信息、表单和流程等。创建成功后，不支持从审批管理后台删除该定义。不推荐企业自建应用使用，如有需要尽量联系管理员在审批管理后台创建定义。
+- 审批 > 原生审批定义 [查看指定审批定义](https://feishu.apifox.cn/api-59181867.md): 根据 Approval Code 获取某个审批定义的详情，用于构造创建审批实例的请求。
+- 审批 > 原生审批定义 [查询审批定义列表](https://feishu.apifox.cn/api-59181909.md): 查询当前用户可发起的审批定义列表。
+- 审批 > 原生审批实例 [创建审批实例](https://feishu.apifox.cn/api-9020735.md): 创建一个审批实例，调用方需对审批定义的表单有详细了解，将按照定义的表单结构，将表单 Value 通过接口传入。
+- 审批 > 原生审批实例 [撤回审批实例](https://feishu.apifox.cn/api-9020739.md): 对于状态为“审批中”的单个审批实例进行撤销操作，撤销后审批流程结束
+- 审批 > 原生审批实例 [抄送审批实例](https://feishu.apifox.cn/api-9020743.md): 通过接口可以将当前审批实例抄送给其他人。
+- 审批 > 原生审批实例 [预览审批流程](https://feishu.apifox.cn/api-11110648.md): 提交审批前，预览审批流程。或者发起审批后，在某一审批节点预览后续流程
+- 审批 > 原生审批实例 [批量获取审批实例ID](https://feishu.apifox.cn/api-9020733.md): 根据 approval_code 批量获取审批实例的 instance_code，用于拉取租户下某个审批定义的全部审批实例。默认以审批创建时间排序。
+- 审批 > 原生审批实例 [获取单个审批实例详情](https://feishu.apifox.cn/api-9020734.md): 通过审批实例 Instance Code 获取审批实例详情。Instance Code 由 批量获取审批实例 接口获取。
+- 审批 > 原生审批任务 [同意审批任务](https://feishu.apifox.cn/api-59911363.md): 对于单个审批任务进行同意操作。同意后审批流程会流转到下一个审批人。
+- 审批 > 原生审批任务 [拒绝审批任务](https://feishu.apifox.cn/api-59912215.md): 对于单个审批任务进行拒绝操作。拒绝后审批流程结束。
+- 审批 > 原生审批任务 [转交审批任务](https://feishu.apifox.cn/api-59912586.md): 对于单个审批任务进行转交操作。转交后审批流程流转给被转交人。
+- 审批 > 原生审批任务 [退回审批任务](https://feishu.apifox.cn/api-59912841.md): 从当前审批任务，退回到已审批的一个或多个任务节点。退回后，已审批节点重新生成审批任务。
+- 审批 > 原生审批任务 [审批任务加签](https://feishu.apifox.cn/api-59916225.md): 对于单个审批任务进行加签操作。
+- 审批 > 原生审批任务 [重新提交审批任务](https://feishu.apifox.cn/api-59917604.md): 对于单个退回到发起人的审批任务进行重新发起操作。发起后审批流程会流转到下一个审批人。
+- 审批 > 原生审批文件 [上传文件](https://feishu.apifox.cn/api-59918436.md): 当审批表单中有图片或附件控件时，开发者需在创建审批实例前通过审批上传文件接口将文件上传到审批系统，且附件上传大小限制为50M，图片上传大小为10M。
+- 审批 > 原生审批评论 [创建评论](https://feishu.apifox.cn/api-59921003.md): 在某审批实例下创建、修改评论或评论回复（不包含审批同意、拒绝、转交等附加的理由或意见）。
+- 审批 > 原生审批评论 [删除评论](https://feishu.apifox.cn/api-59921799.md): 逻辑删除某审批实例下的一条评论或评论回复（不包含审批同意、拒绝、转交等附加的理由或意见）。
+- 审批 > 原生审批评论 [清空评论](https://feishu.apifox.cn/api-59923490.md): 删除某审批实例下的全部评论与评论回复。
+- 审批 > 原生审批评论 [获取评论](https://feishu.apifox.cn/api-59929041.md): 根据 Instance Code 获取某个审批实例下的全部评论与评论回复（不包含审批同意、拒绝、转交等附加的理由或意见）。
+- 审批 > 三方审批定义 [创建三方审批定义](https://feishu.apifox.cn/api-59935191.md): 审批定义是审批的描述，包括审批名称、图标、描述等基础信息。创建好审批定义，用户就可以在审批应用的发起页中看到审批，如果用户点击发起，则会跳转到配置的发起三方系统地址去发起审批。
+- 审批 > 三方审批实例 [同步三方审批实例](https://feishu.apifox.cn/api-59940234.md): 审批中心不负责审批的流转，审批的流转在三方系统，三方系统在审批流转后生成的审批实例、审批任务、审批抄送数据同步到审批中心。
+- 审批 > 三方审批实例 [校验三方审批实例](https://feishu.apifox.cn/api-59940866.md): 校验三方审批实例数据，用于判断服务端数据是否为最新的。用户提交实例最新更新时间，如果服务端不存在该实例，或者服务端实例更新时间不是最新的，则返回对应实例 id。
+- 审批 > 三方审批任务 [获取三方审批任务状态](https://feishu.apifox.cn/api-59942722.md): 该接口用于获取三方审批的状态。用户传入查询条件，接口返回满足条件的审批实例的状态。该接口支持多种参数的组合，包括如下组合：
+- 审批 > 审批 Bot 消息 [发送审批 Bot 消息](https://feishu.apifox.cn/api-11122337.md): 此接口可以用来通过飞书审批的Bot推送消息给用户，当有新的审批待办，或者审批待办的状态有更新时，可以通过飞书审批的Bot告知用户。当然开发者也可以利用开放平台的能力自建一个全新的Bot，用来推送审批相关信息。如果出现推送成功，但是没有收到消息，可能是因为开通了审批机器人的聚合推送。
+- 审批 > 审批 Bot 消息 [更新审批 Bot 消息](https://feishu.apifox.cn/api-11123131.md): 此接口可以根据审批bot消息id及相应状态，更新相应的审批bot消息，只可用于更新待审批模板的bot消息。例如，给用户推送了审批待办消息，当用户处理该消息后，可以将之前推送的Bot消息更新为已审批。
+- 审批 > 审批查询 [查询实例列表](https://feishu.apifox.cn/api-59946424.md): 该接口通过不同条件查询审批系统中符合条件的审批实例列表。
+- 审批 > 审批查询 [查询抄送列表](https://feishu.apifox.cn/api-59948051.md): 该接口通过不同条件查询审批系统中符合条件的审批抄送列表。
+- 审批 > 审批查询 [查询任务列表](https://feishu.apifox.cn/api-59949408.md): 该接口通过不同条件查询审批系统中符合条件的审批任务列表。
+- 审批 > 审批查询 [查询用户的任务列表](https://feishu.apifox.cn/api-59949572.md): 根据用户和任务分组查询任务列表。
+- 审批 > 审批查询 [查询审批 ID（专用）](https://feishu.apifox.cn/api-59949620.md): 用于灰度租户内的 userID 相互转换。
+- 审批 > 审批事件 > 事件接口 [订阅审批事件](https://feishu.apifox.cn/api-9020747.md): 应用订阅 approval_code 后，该应用就可以收到该审批定义对应实例的事件通知。同一应用只需要订阅一次，无需重复订阅。
+- 审批 > 审批事件 > 事件接口 [取消订阅审批事件](https://feishu.apifox.cn/api-9020748.md): 取消订阅 approval_code 后，无法再收到该审批定义对应实例的事件通知。
+- 服务台 > 客服 > 客服功能管理 [更新客服信息](https://feishu.apifox.cn/api-59950579.md): 更新客服状态等信息。
+- 服务台 > 客服 > 客服功能管理 [获取客服邮箱](https://feishu.apifox.cn/api-59950656.md): 该接口用于获取客服邮箱地址。
+- 服务台 > 客服 > 客服工作日程 [创建客服工作日程](https://feishu.apifox.cn/api-59957921.md): 该接口用于创建客服日程。
+- 服务台 > 客服 > 客服工作日程 [删除客服工作日程](https://feishu.apifox.cn/api-59958034.md): 该接口用于删除客服日程。
+- 服务台 > 客服 > 客服工作日程 [更新客服工作日程](https://feishu.apifox.cn/api-59958246.md): 该接口用于更新客服的日程。
+- 服务台 > 客服 > 客服工作日程 [查询指定客服工作日程](https://feishu.apifox.cn/api-59958823.md): 该接口用于获取客服信息。
+- 服务台 > 客服 > 客服工作日程 [查询全部客服工作日程](https://feishu.apifox.cn/api-59961540.md): 该接口用于获取所有客服信息。
+- 服务台 > 客服 > 客服技能 [创建客服技能](https://feishu.apifox.cn/api-59962892.md): 该接口用于创建客服技能。
+- 服务台 > 客服 > 客服技能 [删除客服技能](https://feishu.apifox.cn/api-59962994.md): 该接口用于删除客服技能。
+- 服务台 > 客服 > 客服技能 [更新客服技能](https://feishu.apifox.cn/api-59963664.md): 该接口用于更新客服技能。
+- 服务台 > 客服 > 客服技能 [查询指定客服技能](https://feishu.apifox.cn/api-59964442.md): 该接口用于获取客服技能。
+- 服务台 > 客服 > 客服技能 [查询全部客服技能](https://feishu.apifox.cn/api-59964593.md): 获取全部客服技能。
+- 服务台 > 客服 > 客服技能规则 [获取客服技能列表](https://feishu.apifox.cn/api-59967271.md): 该接口用于获取全部客服技能。仅支持自建应用。
+- 服务台 > 工单 > 工单管理 [创建服务台对话](https://feishu.apifox.cn/api-9020820.md): 该接口用于创建服务台对话。
+- 服务台 > 工单 > 工单管理 [更新工单详情](https://feishu.apifox.cn/api-9020824.md): 该接口用于更新服务台工单详情。只会更新数据，不会触发相关操作。如修改工单状态到关单，不会关闭聊天页面。仅支持自建应用。要更新的工单字段必须至少输入一项。
+- 服务台 > 工单 > 工单管理 [查询指定工单详情](https://feishu.apifox.cn/api-59977626.md): 该接口用于获取单个服务台工单详情。仅支持自建应用。
+- 服务台 > 工单 > 工单管理 [获取服务台工单内消息图像](https://feishu.apifox.cn/api-11140319.md): 该接口用于获取服务台工单消息图象。仅支持自建应用。
+- 服务台 > 工单 > 工单管理 [回复用户提问结果至工单](https://feishu.apifox.cn/api-9020832.md): 该接口用于回复用户提问结果至工单，需要工单仍处于进行中且未接入人工状态。仅支持自建应用。
+- 服务台 > 工单 > 工单管理 [查询全部工单详情](https://feishu.apifox.cn/api-59984669.md): 该接口用于获取全部工单详情。仅支持自建应用。
+- 服务台 > 工单 > 工单管理 [获取服务台自定义字段](https://feishu.apifox.cn/api-59988166.md): 该接口用于获取服务台自定义字段详情。
+- 服务台 > 工单 > 工单消息 [发送工单消息](https://feishu.apifox.cn/api-59990243.md): 该接口用于发送工单消息。
+- 服务台 > 工单 > 工单消息 [获取工单消息详情](https://feishu.apifox.cn/api-59991269.md): 该接口用于获取服务台工单消息详情。
+- 服务台 > 工单 > 工单消息 [服务台机器人向工单绑定的群内发送消息](https://feishu.apifox.cn/api-59992297.md): 通过服务台机器人给指定用户的服务台专属群或私聊发送消息，支持文本、富文本、卡片、图片。
+- 服务台 > 工单 > 工单自定义字段 [创建工单自定义字段](https://feishu.apifox.cn/api-9020827.md): 该接口用于创建自定义字段。
+- 服务台 > 工单 > 工单自定义字段 [删除工单自定义字段](https://feishu.apifox.cn/api-9020830.md): 该接口用于删除工单自定义字段。
+- 服务台 > 工单 > 工单自定义字段 [更新工单自定义字段](https://feishu.apifox.cn/api-9020829.md): 该接口用于更新自定义字段。
+- 服务台 > 工单 > 工单自定义字段 [获取指定工单自定义字段](https://feishu.apifox.cn/api-9020828.md): 该接口用于获取工单自定义字段详情。
+- 服务台 > 工单 > 工单自定义字段 [获取全部工单自定义字段](https://feishu.apifox.cn/api-9020831.md): 该接口用于获取全部工单自定义字段。
+- 服务台 > 知识库 > 知识库管理 [创建知识库](https://feishu.apifox.cn/api-9020809.md): 该接口用于创建知识库。
+- 服务台 > 知识库 > 知识库管理 [获取知识库详情](https://feishu.apifox.cn/api-9020810.md): 该接口用于获取服务台知识库详情。
+- 服务台 > 知识库 > 知识库管理 [修改知识库](https://feishu.apifox.cn/api-9020811.md): 该接口用于修改知识库。
+- 服务台 > 知识库 > 知识库管理 [删除知识库](https://feishu.apifox.cn/api-9020812.md): 该接口用于删除知识库。
+- 服务台 > 知识库 > 知识库管理 [获取全部知识库详情](https://feishu.apifox.cn/api-9020813.md): 该接口用于获取服务台知识库详情。
+- 服务台 > 知识库 > 知识库管理 [获取知识库图像](https://feishu.apifox.cn/api-11174457.md): 该接口用于获取知识库图像。
+- 服务台 > 知识库 > 知识库管理 [搜索知识库](https://feishu.apifox.cn/api-9020814.md): 该接口用于搜索服务台知识库。
+- 服务台 > 知识库 > 知识库分类 [创建知识库分类](https://feishu.apifox.cn/api-9020815.md): 该接口用于创建知识库分类。
+- 服务台 > 知识库 > 知识库分类 [获取知识库分类](https://feishu.apifox.cn/api-9020816.md): 该接口用于获取知识库分类。
+- 服务台 > 知识库 > 知识库分类 [更新知识库分类详情](https://feishu.apifox.cn/api-9020817.md): 该接口用于更新知识库分类详情。
+- 服务台 > 知识库 > 知识库分类 [删除知识库分类详情](https://feishu.apifox.cn/api-9020818.md): 该接口用于删除知识库分类详情。
+- 服务台 > 知识库 > 知识库分类 [获取全部知识库分类](https://feishu.apifox.cn/api-9020819.md): 该接口用于获取服务台知识库所有分类。
+- 服务台 > 推送中心 [创建推送](https://feishu.apifox.cn/api-11126324.md): 调用接口创建推送，创建成功后为草稿状态
+- 服务台 > 推送中心 [更新推送](https://feishu.apifox.cn/api-11127403.md): 更新推送信息，只有在草稿状态下才可以调用此接口进行更新
+- 服务台 > 推送中心 [查询推送](https://feishu.apifox.cn/api-11128074.md): 查询推送详情
+- 服务台 > 推送中心 [预览推送](https://feishu.apifox.cn/api-11128891.md): 在正式执行推送之前是可以调用此接口预览设置的推送内容
+- 服务台 > 推送中心 [提交审核](https://feishu.apifox.cn/api-11129401.md): 正常情况下调用创建推送接口后，就可以调用提交审核接口，如果创建人是服务台owner则会自动审核通过，否则会通知服务台owner审核此推送信息
+- 服务台 > 推送中心 [取消审核](https://feishu.apifox.cn/api-11129473.md): 提交审核后，如果需要取消审核，则调用此接口
+- 服务台 > 推送中心 [执行推送](https://feishu.apifox.cn/api-11130094.md): 审核通过后调用此接口设置推送时间，等待调度系统调度，发送消息。
+- 服务台 > 推送中心 [取消推送](https://feishu.apifox.cn/api-11130553.md): 取消推送接口，审核通过后待调度可以调用，发送过程中可以调用（会撤回已发送的消息），发送完成后可以需要推送（会撤回所有已发送的消息）
+- 服务台 > 事件订阅 [订阅服务台事件](https://feishu.apifox.cn/api-9020805.md): 本接口用于订阅服务台事件。
+- 服务台 > 事件订阅 [取消订阅服务台事件](https://feishu.apifox.cn/api-9020806.md): 本接口用于取消订阅服务台事件。
+- 任务 > 任务管理 [创建任务](https://feishu.apifox.cn/api-9020766.md): 该接口可以创建一个任务，支持填写任务的基本信息，包括任务的标题，描述及协作者等。在此基础上，创建任务时可以设置截止时间和重复规则，将任务设置为定期执行的重复任务。通过添加协作者，则可以让其他用户协同完成该任务。此外，接口也提供了一些支持自定义内容的字段，调用方可以实现定制化效果，如完成任务后跳转到指定结束界面。
+- 任务 > 任务管理 [删除任务](https://feishu.apifox.cn/api-9020770.md): 该接口用于删除任务。
+- 任务 > 任务管理 [更新任务](https://feishu.apifox.cn/api-9020767.md): 该接口用于修改任务的标题、描述、时间、来源等相关信息。
+- 任务 > 任务管理 [完成任务](https://feishu.apifox.cn/api-9020768.md): 该接口用于将任务状态修改为“已完成”。完成任务是指整个任务全部完成，而不支持执行者分别完成任务，执行成功后，任务对所有关联用户都变为完成状态。
+- 任务 > 任务管理 [取消完成任务](https://feishu.apifox.cn/api-9020769.md): 该接口用于取消任务的已完成状态
+- 任务 > 任务管理 [查询指定任务](https://feishu.apifox.cn/api-9020771.md): 该接口用于获取任务详情，包括任务标题、描述、时间、来源等信息。
+- 任务 > 任务管理 [查询所有任务](https://feishu.apifox.cn/api-11180179.md): 以分页的方式获取任务列表。当使用user_access_token时，获取与该用户身份相关的所有任务。当使用tenant_access_token时，获取以该应用身份通过“创建任务“接口创建的所有任务（并非获取该应用所在租户下所有用户创建的任务）。本接口支持通过任务创建时间以及任务的完成状态对任务进行过滤。
+- 任务 > 提醒 [新增提醒时间](https://feishu.apifox.cn/api-9020763.md): 该接口用于创建任务的提醒时间。提醒时间在截止时间基础上做偏移，但是偏移后的结果不能早于当前时间。
+- 任务 > 提醒 [删除提醒时间](https://feishu.apifox.cn/api-9020764.md): 删除提醒时间，返回结果状态
+- 任务 > 提醒 [查询提醒时间列表](https://feishu.apifox.cn/api-9020765.md): 返回提醒时间列表，支持分页，最大值为50
+- 任务 > 评论 [获取评论列表](https://feishu.apifox.cn/api-60036593.md): 该接口用于查询任务评论列表，支持分页，最大值为100。
+- 任务 > 评论 [创建评论](https://feishu.apifox.cn/api-11185464.md): 该接口用于创建和回复任务的评论。当parent_id字段为0时，为创建评论；当parent_id不为0时，为回复某条评论。
+- 任务 > 评论 [删除评论](https://feishu.apifox.cn/api-11185483.md): 该接口用于通过评论ID删除评论
+- 任务 > 评论 [更新评论](https://feishu.apifox.cn/api-11185536.md): 该接口用于更新评论内容
+- 任务 > 评论 [获取评论详情](https://feishu.apifox.cn/api-11185553.md): 该接口用于通过评论ID获取评论详情
+- 任务 > 关注人 [批量删除关注人](https://feishu.apifox.cn/api-60039025.md): 该接口用于批量删除关注人。
+- 任务 > 关注人 [新增关注者](https://feishu.apifox.cn/api-9020760.md): 该接口用于创建任务关注人。可以一次性添加多位关注人。关注人ID要使用表示用户的ID。
+- 任务 > 关注人 [删除指定关注人](https://feishu.apifox.cn/api-9020761.md): 该接口用于删除任务关注者
+- 任务 > 关注人 [获取关注者列表](https://feishu.apifox.cn/api-9020762.md): 该接口用于查询任务关注者列表，支持分页，最大值为50
+- 任务 > 执行者 [批量删除执行者](https://feishu.apifox.cn/api-60044079.md): 该接口用于批量删除执行者。
+- 任务 > 执行者 [新增执行者](https://feishu.apifox.cn/api-9020757.md): 该接口用于新增任务执行者，一次性可以添加多个执行者。只有任务的创建者和执行者才能添加执行者，关注人无权限添加。
+- 任务 > 执行者 [删除指定执行者](https://feishu.apifox.cn/api-9020758.md): 该接口用于删除任务执行者。
+- 任务 > 执行者 [获取执行者列表](https://feishu.apifox.cn/api-9020759.md): 该接口用于查询任务执行者列表，支持分页，最大值为50
+- 邮箱 > 邮件组 > 邮件组管理 [创建邮件组](https://feishu.apifox.cn/api-9020860.md): 创建一个邮件组
+- 邮箱 > 邮件组 > 邮件组管理 [删除邮件组](https://feishu.apifox.cn/api-9020865.md): 删除一个邮件组
+- 邮箱 > 邮件组 > 邮件组管理 [修改邮件组部分信息](https://feishu.apifox.cn/api-60050904.md): 更新邮件组部分字段，没有填写的字段不会被更新。
+- 邮箱 > 邮件组 > 邮件组管理 [修改邮件组全部信息](https://feishu.apifox.cn/api-60051645.md): ### 错误码
+- 邮箱 > 邮件组 > 邮件组管理 [查询指定邮件组](https://feishu.apifox.cn/api-60055016.md): 获取特定邮件组信息。
+- 邮箱 > 邮件组 > 邮件组管理 [批量获取邮件组](https://feishu.apifox.cn/api-60055297.md): 分页批量获取邮件组
+- 邮箱 > 邮件组 > 邮件组成员 [创建邮件组成员](https://feishu.apifox.cn/api-9020856.md): 向邮件组添加单个成员
+- 邮箱 > 邮件组 > 邮件组成员 [删除邮件组成员](https://feishu.apifox.cn/api-9020859.md): 删除邮件组单个成员。
+- 邮箱 > 邮件组 > 邮件组成员 [查询指定邮件组成员](https://feishu.apifox.cn/api-60057459.md): 获取邮件组单个成员信息。
+- 邮箱 > 邮件组 > 邮件组成员 [获取所有邮件组成员](https://feishu.apifox.cn/api-60058169.md): 分页批量获取邮件组成员列表。
+- 邮箱 > 邮件组 > 邮件组成员 [批量创建邮件组成员](https://feishu.apifox.cn/api-60058909.md): 一次请求可以给一个邮件组添加多个成员。
+- 邮箱 > 邮件组 > 邮件组成员 [批量删除邮件组成员](https://feishu.apifox.cn/api-60059280.md): 一次请求可以删除一个邮件组中的多个成员。
+- 邮箱 > 邮件组 > 邮件组别名 [创建邮件组别名](https://feishu.apifox.cn/api-60059987.md): 创建邮件组别名。
+- 邮箱 > 邮件组 > 邮件组别名 [删除邮件组别名](https://feishu.apifox.cn/api-60062875.md): 删除邮件组别名。
+- 邮箱 > 邮件组 > 邮件组别名 [获取邮件组所有别名](https://feishu.apifox.cn/api-60063056.md): 获取邮件组所有别名。
+- 邮箱 > 邮件组 > 邮件组权限成员 [创建邮件组权限成员](https://feishu.apifox.cn/api-9020852.md): 向邮件组添加单个自定义权限成员，添加后该成员可发送邮件到该邮件组。
+- 邮箱 > 邮件组 > 邮件组权限成员 [删除邮件组权限成员](https://feishu.apifox.cn/api-9020855.md): 从自定义成员中删除单个成员，删除后该成员无法发送邮件到该邮件组
+- 邮箱 > 邮件组 > 邮件组权限成员 [获取邮件组权限成员](https://feishu.apifox.cn/api-9020853.md): 获取邮件组单个权限成员信息
+- 邮箱 > 邮件组 > 邮件组权限成员 [批量获取邮件组权限成员](https://feishu.apifox.cn/api-9020854.md): 分页批量获取邮件组权限成员列表
+- 邮箱 > 邮件组 > 邮件组权限成员 [批量创建邮件组权限成员](https://feishu.apifox.cn/api-60066263.md): 一次请求可以给一个邮件组添加多个权限成员。
+- 邮箱 > 邮件组 > 邮件组权限成员 [批量删除邮件组权限成员](https://feishu.apifox.cn/api-60071696.md): ### 错误码
+- 邮箱 > 公共邮箱 > 公共邮箱管理 [创建公共邮箱](https://feishu.apifox.cn/api-9020847.md): 创建一个公共邮箱
+- 邮箱 > 公共邮箱 > 公共邮箱管理 [删除公共邮箱](https://feishu.apifox.cn/api-11230782.md): 该接口会永久删除公共邮箱地址。可用于释放邮箱回收站的公共邮箱地址，一旦删除，该邮箱地址将无法恢复。
+- 邮箱 > 公共邮箱 > 公共邮箱管理 [修改公共邮箱](https://feishu.apifox.cn/api-9020850.md): 更新公共邮箱部分字段，没有填写的字段不会被更新。
+- 邮箱 > 公共邮箱 > 公共邮箱管理 [修改公共邮箱全部信息](https://feishu.apifox.cn/api-60072643.md): 更新公共邮箱部分字段，没有填写的字段不会被更新
+- 邮箱 > 公共邮箱 > 公共邮箱管理 [查询所有公共邮箱](https://feishu.apifox.cn/api-9020849.md): 分页批量获取公共邮箱列表。
+- 邮箱 > 公共邮箱 > 公共邮箱管理 [查询指定公共邮箱](https://feishu.apifox.cn/api-60073852.md): 获取公共邮箱信息。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [添加公共邮箱成员](https://feishu.apifox.cn/api-60074993.md): 向公共邮箱添加单个成员。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [删除公共邮箱成员](https://feishu.apifox.cn/api-9020845.md): 删除公共邮箱单个成员。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [删除公共邮箱所有成员](https://feishu.apifox.cn/api-60075601.md): 删除公共邮箱所有成员。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [获取公共邮箱成员信息](https://feishu.apifox.cn/api-9020843.md): 获取公共邮箱单个成员信息。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [查询所有公共邮箱成员信息](https://feishu.apifox.cn/api-9020844.md): 分页批量获取公共邮箱成员列表。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [批量添加公共邮箱成员](https://feishu.apifox.cn/api-60077994.md): 一次请求可以给一个公共邮箱添加多个成员。
+- 邮箱 > 公共邮箱 > 公共邮箱成员 [批量删除公共邮箱成员](https://feishu.apifox.cn/api-60078124.md): 一次请求可以删除一个公共邮箱中的多个成员。
+- 邮箱 > 公共邮箱 > 公共邮箱别名 [创建公共邮箱别名](https://feishu.apifox.cn/api-60083930.md): 创建公共邮箱别名。
+- 邮箱 > 公共邮箱 > 公共邮箱别名 [删除公共邮箱别名](https://feishu.apifox.cn/api-60084022.md): 删除公共邮箱别名。
+- 邮箱 > 公共邮箱 > 公共邮箱别名 [查询公共邮箱的所有别名](https://feishu.apifox.cn/api-60084131.md): 获取所有公共邮箱别名。
+- 邮箱 > 用户邮箱 [从回收站删除用户邮箱地址](https://feishu.apifox.cn/api-60084392.md): 该接口会永久删除用户邮箱地址。可用于删除位于邮箱回收站中的用户邮箱地址，一旦删除，将无法恢复。该接口支持邮件的转移，可以将被释放邮箱的邮件转移到另外一个可以使用的邮箱中。
+- 邮箱 > 用户邮箱 [创建用户邮箱别名](https://feishu.apifox.cn/api-60084578.md): 创建用户邮箱别名。
+- 邮箱 > 用户邮箱 [删除用户邮箱别名](https://feishu.apifox.cn/api-60084880.md): 删除用户邮箱别名。
+- 邮箱 > 用户邮箱 [获取用户邮箱所有别名](https://feishu.apifox.cn/api-60085092.md): 获取用户邮箱所有别名。
+- 邮箱 > 邮箱地址 [查询邮箱地址状态](https://feishu.apifox.cn/api-60085536.md): 使用邮箱状态查询接口，可以输入邮箱地址，查询出该邮箱地址对应的类型以及状态。
+- 应用信息 > 应用管理 [校验应用管理员](https://feishu.apifox.cn/api-9020868.md): 该接口用于查询用户是否为应用管理员。
+- 应用信息 > 应用管理 [获取应用管理员管理范围](https://feishu.apifox.cn/api-9020869.md): 该接口用于获取应用管理员的管理范围，即该应用管理员能够管理哪些部门。
+- 应用信息 > 应用管理 [获取应用在企业内的可用范围](https://feishu.apifox.cn/api-9020870.md): 该接口用于查询应用在该企业内可以被使用的范围，只能被企业自建应用调用。
+- 应用信息 > 应用管理 [获取用户可用的应用](https://feishu.apifox.cn/api-9020871.md): 该接口用于查询用户可用的应用列表，只能被企业自建应用调用。
+- 应用信息 > 应用管理 [获取企业安装的应用](https://feishu.apifox.cn/api-9020872.md): 该接口用于查询企业安装的应用列表，只能被企业自建应用调用。
+- 应用信息 > 应用管理 [更新应用可用范围](https://feishu.apifox.cn/api-9020873.md): 该接口用于增加或者删除指定应用被哪些人可用，只能被企业自建应用调用。
+- 应用信息 > 应用管理 [查询应用管理员列表](https://feishu.apifox.cn/api-9020874.md): 查询审核应用的管理员列表，返回最新10个管理员账户id列表。
+- 应用信息 > 应用商店 [查询用户是否在应用开通范围](https://feishu.apifox.cn/api-9020866.md): 当付费套餐是按人数收费 或者 限制最大使用人数时，开放平台会引导企业管理员设置“付费功能开通范围”。 但是受开通范围限制，部分用户就无法使用对应的付费功能。 可以通过此接口，在付费功能点入口判断是否允许某个用户进入使用。
+- 应用信息 > 应用商店 [查询租户购买的付费方案](https://feishu.apifox.cn/api-9020867.md): 该接口用于分页查询应用租户下的已付费订单，每次购买对应一个唯一的订单，订单会记录购买的套餐的相关信息，业务方需要自行处理套餐的有效期和付费方案的升级。
+- 应用信息 > 应用商店 [查询订单详情](https://feishu.apifox.cn/api-11243905.md): 该接口用于查询某个订单的具体信息
+- 应用信息 > 应用 [获取应用版本列表](https://feishu.apifox.cn/api-60191625.md): 根据 app_id 获取对应应用版本列表。
+- 应用信息 > 应用 [查看待审核的应用列表](https://feishu.apifox.cn/api-11245821.md): 查看本企业下所有待审核的自建应用列表
+- 应用信息 > 应用 [获取应用信息](https://feishu.apifox.cn/api-11247579.md): 根据app_id获取应用的基础信息
+- 应用信息 > 应用 [获取应用版本信息](https://feishu.apifox.cn/api-11248232.md): 根据应用 ID 和应用版本 ID 来获取同租户下的应用版本的信息
+- 应用信息 > 应用 [更新应用审核状态](https://feishu.apifox.cn/api-11248508.md): 通过接口来更新应用版本的审核结果：通过后应用可以直接上架；拒绝后则开发者可以看到拒绝理由，并在修改后再次申请发布。
+- 应用信息 > 应用 [更新应用分组信息](https://feishu.apifox.cn/api-11248547.md): 更新应用的分组信息（分组会影响应用在工作台中的分类情况，请谨慎更新）
+- 应用信息 > 应用使用情况 [获取应用使用概览](https://feishu.apifox.cn/api-60200608.md): 查看应用在某一天/某一周/某一个月的使用数据，可以查看租户整体对应用的使用情况，也可以分部门查看。
+- 应用信息 > 应用反馈 [更新应用反馈](https://feishu.apifox.cn/api-60201435.md): 更新应用的反馈数据
+- 应用信息 > 应用反馈 [获取应用反馈列表](https://feishu.apifox.cn/api-60203051.md): 查询应用的反馈数据
+- 企业信息 [获取企业信息](https://feishu.apifox.cn/api-60206610.md): 获取企业名称、企业编号等企业信息
+- 认证信息 [获取认证信息](https://feishu.apifox.cn/api-60207720.md): 获取企业主体名称、是否认证等信息。
+- 个人设置 > 系统统计 [创建系统状态](https://feishu.apifox.cn/api-60211755.md): 创建租户维度的系统状态。
+- 个人设置 > 系统统计 [删除系统状态](https://feishu.apifox.cn/api-60217745.md): 删除租户维度的系统状态。
+- 个人设置 > 系统统计 [修改系统状态](https://feishu.apifox.cn/api-60220183.md): 修改租户维度系统状态。
+- 个人设置 > 系统统计 [获取系统状态](https://feishu.apifox.cn/api-60220558.md): 获取租户下所有系统状态。
+- 个人设置 > 系统统计 [批量开启系统状态](https://feishu.apifox.cn/api-60221020.md): ### 错误码
+- 个人设置 > 系统统计 [批量关闭系统状态](https://feishu.apifox.cn/api-60221250.md): 批量关闭用户系统状态可用。
+- 搜索 > 数据源 [创建数据源](https://feishu.apifox.cn/api-9020837.md): 创建一个数据源
+- 搜索 > 数据源 [删除数据源](https://feishu.apifox.cn/api-9020841.md): 删除一个已存在的数据源
+- 搜索 > 数据源 [修改数据源](https://feishu.apifox.cn/api-9020839.md): 更新一个已经存在的数据源
+- 搜索 > 数据源 [获取数据源](https://feishu.apifox.cn/api-9020838.md): 获取已经创建的数据源
+- 搜索 > 数据源 [批量获取所有的数据源](https://feishu.apifox.cn/api-9020840.md): 获取创建的所有数据源信息
+- 搜索 > 数据项 [批量为数据项创建索引](https://feishu.apifox.cn/api-60224137.md): 为提高索引数据记录的速度，特提供批量索引数据记录的接口。
+- 搜索 > 数据项 [为指定数据项创建索引](https://feishu.apifox.cn/api-9020834.md): 索引一条数据记录
+- 搜索 > 数据项 [获取数据项](https://feishu.apifox.cn/api-9020835.md): 获取单个数据记录。
+- 搜索 > 数据项 [删除数据项](https://feishu.apifox.cn/api-9020836.md): 删除数据项。
+- 搜索 > 数据范式 [创建数据范式](https://feishu.apifox.cn/api-60232727.md): 创建一个数据范式。
+- 搜索 > 数据范式 [删除数据范式](https://feishu.apifox.cn/api-60232811.md): ### 错误码
+- 搜索 > 数据范式 [修改数据范式](https://feishu.apifox.cn/api-60234297.md): 修改数据范式。
+- 搜索 > 数据范式 [获取数据范式](https://feishu.apifox.cn/api-60234367.md): 获取单个数据范式。
+- AI 能力 > 光学字符识别 [识别图片中的文字](https://feishu.apifox.cn/api-9020727.md): 可识别图片中的文字，按区域划分返回文本列表
+- AI 能力 > 语音识别 [识别语音文件 (ASR)](https://feishu.apifox.cn/api-11254896.md): 语音文件识别接口，上传整段语音文件进行一次性识别。接口适合 60 秒以内音频识别
+- AI 能力 > 语音识别 [识别流式语音 (ASR)](https://feishu.apifox.cn/api-11253425.md): 语音流式接口，将整个音频文件分片进行传入模型。能够实时返回数据。建议每个音频分片的大小为 100-200ms
+- AI 能力 > 机器翻译 [识别文本语种](https://feishu.apifox.cn/api-9020729.md): 机器翻译 (MT)，支持 100 多种语言识别，返回符合 ISO 693-1 标准
+- AI 能力 > 机器翻译 [翻译文本](https://feishu.apifox.cn/api-9020728.md): 机器翻译 (MT)，支持以下语种互译："zh": 汉语；"zh-Hant": 繁体汉语；"en": 英语；"ja": 日语；"ru": 俄语；"de": 德语；"fr": 法语；"it": 意大利语；"pl": 波兰语；"th": 泰语；"hi": 印地语；"id": 印尼语；"es": 西班牙语；"pt": 葡萄牙语；"ko": 朝鲜语；"vi": 越南语；
+- 管理后台 > 登录密码管理 [重置用户的企业邮箱密码](https://feishu.apifox.cn/api-60280965.md): 重置用户的企业邮箱密码，仅当用户的邮箱和企业邮箱(别名)一致时生效，可用于处理飞书企业邮箱登录死锁的问题。
+- 管理后台 > 数据报表管理 [获取部门维度的用户活跃和功能使用数据](https://feishu.apifox.cn/api-60281703.md): 该接口用于获取部门维度的用户活跃和功能使用数据，即IM（即时通讯）、日历、云文档、音视频会议功能的使用数据。
+- 管理后台 > 数据报表管理 [获取用户维度的用户活跃和功能使用数据](https://feishu.apifox.cn/api-9020730.md): 用于获取用户维度的用户活跃和功能使用数据，即IM（即时通讯）、日历、云文档、音视频会议功能的使用数据。
+- 管理后台 > 企业勋章 > 勋章管理 [创建勋章](https://feishu.apifox.cn/api-60284612.md): 使用该接口可以创建一枚完整的勋章信息，一个租户下最多可创建1000枚勋章。
+- 管理后台 > 企业勋章 > 勋章管理 [修改勋章信息](https://feishu.apifox.cn/api-60285411.md): 通过该接口可以修改勋章的信息。
+- 管理后台 > 企业勋章 > 勋章管理 [上传勋章图片](https://feishu.apifox.cn/api-60285556.md): 通过该接口可以上传勋章详情图、挂饰图的文件，获取对应的文件key。
+- 管理后台 > 企业勋章 > 勋章管理 [获取勋章列表](https://feishu.apifox.cn/api-60285628.md): 可以通过该接口列出租户下所有的勋章，勋章的排列顺序是按照创建时间倒序排列。
+- 管理后台 > 企业勋章 > 勋章管理 [获取勋章详情](https://feishu.apifox.cn/api-60285842.md): 可以通过该接口查询勋章的详情。
+- 管理后台 > 企业勋章 > 勋章授予名单 [创建授予名单](https://feishu.apifox.cn/api-60286225.md): 通过该接口可以为特定勋章创建一份授予名单，一枚勋章下最多可创建1000份授予名单。
+- 管理后台 > 企业勋章 > 勋章授予名单 [删除授予名单](https://feishu.apifox.cn/api-60286297.md): 通过该接口可以删除特定授予名单的信息。
+- 管理后台 > 企业勋章 > 勋章授予名单 [修改授予名单](https://feishu.apifox.cn/api-60286470.md): 通过该接口可以修改特定授予名单的相关信息。
+- 管理后台 > 企业勋章 > 勋章授予名单 [获取授予名单列表](https://feishu.apifox.cn/api-60287848.md): 通过该接口可以获取特定勋章下的授予名单列表，授予名单的排列顺序按照创建时间倒序排列。
+- 管理后台 > 企业勋章 > 勋章授予名单 [获取授予名单详情](https://feishu.apifox.cn/api-60287858.md): 通过该接口可以获取特定授予名单的信息。
+- 飞书人事（标准版） [批量获取员工花名册信息](https://feishu.apifox.cn/api-9020773.md): 根据员工飞书用户 ID / 员工状态 / 雇员类型等搜索条件 ，批量获取员工花名册字段信息。字段包括「系统标准字段 / system_fields」和「自定义字段 / custom_fields」
+- 飞书人事（标准版） [下载人员的附件](https://feishu.apifox.cn/api-60290945.md): 根据文件 token 下载文件。
+- 飞书人事（企业版） > 休假管理 [批量查询员工请假记录](https://feishu.apifox.cn/api-60291633.md): ### 错误码
+- 招聘 > 招聘相关配置 > 职位 [新建职位](https://feishu.apifox.cn/api-60292816.md): 新建职位，字段的是否必填，以系统中的「职位字段管理」中的设置为准。
+- 招聘 > 招聘相关配置 > 职位 [更新职位](https://feishu.apifox.cn/api-60784875.md): 更新职位信息，该接口为全量更新，若字段没有返回值，则原有值将会被清空。字段的是否必填，将以系统中的「职位字段管理」中的设置为准。
+- 招聘 > 招聘相关配置 > 职位 [更新职位设置](https://feishu.apifox.cn/api-60784851.md): 更新职位设置，包括面试评价表、Offer 申请表等。接口将按照所选择的「更新选项」进行设置参数校验和更新。
+- 招聘 > 招聘相关配置 > 职位 [获取职位设置](https://feishu.apifox.cn/api-60786416.md): 获取职位设置。
+- 招聘 > 招聘相关配置 > 职位 [获取职位信息](https://feishu.apifox.cn/api-11256766.md): 根据职位 ID 获取职位信息
+- 招聘 > 招聘相关配置 > 职位 [获取职位上的招聘人员信息](https://feishu.apifox.cn/api-11256993.md): 根据职位 ID 获取职位上的招聘人员信息，如招聘负责人、用人经理
+- 招聘 > 招聘相关配置 > 流程 [获取招聘流程信息](https://feishu.apifox.cn/api-11283356.md): 获取全部招聘流程信息
+- 招聘 > 获取候选人 > 内推 [获取内推信息](https://feishu.apifox.cn/api-11282781.md): 根据投递 ID 获取内推信息
+- 招聘 > 候选人管理 > 人才 [通过手机号或邮箱获取人才 ID](https://feishu.apifox.cn/api-60797756.md): 通过手机号或邮箱获取人才 ID。
+- 招聘 > 候选人管理 > 人才 [获取人才信息](https://feishu.apifox.cn/api-11258084.md): 根据人才 ID 获取人才信息
+- 招聘 > 候选人管理 > 投递流程 > 投递管理 [创建投递](https://feishu.apifox.cn/api-11283381.md): 根据人才 ID 和职位 ID 创建投递
+- 招聘 > 候选人管理 > 投递流程 > 投递管理 [终止投递](https://feishu.apifox.cn/api-11283396.md): 根据投递 ID 修改投递状态为「已终止」
+- 招聘 > 候选人管理 > 投递流程 > 投递管理 [获取投递信息](https://feishu.apifox.cn/api-11283507.md): 根据投递 ID 获取单个投递信息
+- 招聘 > 候选人管理 > 投递流程 > 投递管理 [获取投递列表](https://feishu.apifox.cn/api-11283553.md): 根据限定条件获取投递列表信息
+- 招聘 > 候选人管理 > 投递流程 > Offer [获取 Offer 信息](https://feishu.apifox.cn/api-11291838.md): 根据投递 ID 获取 Offer 信息
+- 招聘 > 候选人管理 > 投递流程 > 入职 [更新 e-HR 导入任务结果](https://feishu.apifox.cn/api-60803199.md): 在处理完导入 e-HR 事件后，可调用该接口，更新 e-HR 导入任务结果。
+- 招聘 > 候选人管理 > 投递流程 > 入职 [操作候选人入职](https://feishu.apifox.cn/api-11285964.md): 根据投递 ID 操作候选人入职并创建员工。投递须处于「待入职」阶段，可通过「转移阶段」接口变更投递状态。
+- 招聘 > 候选人管理 > 投递流程 > 入职 [更新入职状态](https://feishu.apifox.cn/api-11288151.md): 根据员工 ID 更新员工转正、离职状态
+- 招聘 > 候选人管理 > 投递流程 > 入职 [通过投递 ID 获取入职信息](https://feishu.apifox.cn/api-11289312.md): 通过投递 ID 获取入职信息
+- 招聘 > 候选人管理 > 投递流程 > 入职 [通过员工 ID 获取入职信息](https://feishu.apifox.cn/api-11290025.md): 通过员工 ID 获取入职信息
+- 招聘 > 候选人管理 > 备注 [创建备注](https://feishu.apifox.cn/api-11271808.md): 创建备注信息
+- 招聘 > 候选人管理 > 备注 [更新备注](https://feishu.apifox.cn/api-11276167.md): 根据备注 ID 更新备注信息
+- 招聘 > 候选人管理 > 备注 [获取备注](https://feishu.apifox.cn/api-11277035.md): 根据备注 ID 获取备注信息
+- 招聘 > 候选人管理 > 备注 [获取备注列表](https://feishu.apifox.cn/api-11278981.md): 获取备注列表
+- 招聘 > 候选人管理 > 简历来源 [获取简历来源列表](https://feishu.apifox.cn/api-11270290.md): 获取简历来源列表
+- 招聘 > 附件 [获取附件信息](https://feishu.apifox.cn/api-11267633.md): 获取招聘系统中附件的元信息，比如文件名、创建时间、文件url等
+- 招聘 > 附件 [获取附件预览信息](https://feishu.apifox.cn/api-11269129.md): 根据附件 ID 获取附件预览信息
+- OKR > OKR周期 [获取OKR周期列表](https://feishu.apifox.cn/api-9020774.md): 获取OKR周期列表
+- OKR > OKR 内容 [获取用户的 OKR 列表](https://feishu.apifox.cn/api-60812996.md): 根据用户的 id 获取 OKR 列表。
+- OKR > OKR 内容 [批量获取OKR](https://feishu.apifox.cn/api-9020775.md): 根据OKR id批量获取OKR
+- OKR > 用户OKR [获取用户的OKR列表](https://feishu.apifox.cn/api-9020776.md): 根据用户的id获取OKR列表
+- OKR > OKR 进展记录 [创建 OKR 进展记录](https://feishu.apifox.cn/api-60821152.md): 创建 OKR 进展记录。
+- OKR > OKR 进展记录 [删除 OKR 进展记录](https://feishu.apifox.cn/api-60821559.md): 根据 ID 删除 OKR 进展记录。
+- OKR > OKR 进展记录 [更新 OKR 进展记录](https://feishu.apifox.cn/api-60825605.md): 根据 OKR 进展记录 ID 更新进展详情。
+- OKR > OKR 进展记录 [获取 OKR 进展记录](https://feishu.apifox.cn/api-60825994.md): 根据 ID 获取 OKR 进展记录详情。
+- OKR > OKR 进展记录 [上传进展记录图片](https://feishu.apifox.cn/api-60826739.md): 上传进展记录图片。
+- OKR > 指标管理 [获取指标库](https://feishu.apifox.cn/api-60828392.md): 获取租户下全部 OKR 指标库（仅限 OKR 企业版使用）。
+- OKR > 指标管理 [获取指标表](https://feishu.apifox.cn/api-60828689.md): 获取指定指标库下有哪些指标表（仅限 OKR 企业版使用）。
+- OKR > 指标管理 [更新指标项](https://feishu.apifox.cn/api-60831623.md): 该接口用于更新某项指标，接口仅限 OKR 企业版使用。
+- OKR > 指标管理 [批量更新指标项](https://feishu.apifox.cn/api-60832852.md): 该接口用于批量更新多项指标，单次调用最多更新 100 条记录。接口仅限 OKR 企业版使用。
+- OKR > 指标管理 [获取指标项](https://feishu.apifox.cn/api-60833737.md): 获取指定指标表下的所有指标项（仅限 OKR 企业版使用）。
+- 实名认证 [录入身份信息](https://feishu.apifox.cn/api-11310123.md): 该接口用于录入实名认证的身份信息，在唤起有源活体认证前，需要使用该接口进行实名认证。
+- 实名认证 [上传人脸基准图片](https://feishu.apifox.cn/api-11309753.md): 无源人脸比对流程，开发者后台通过调用此接口将基准图片上传到飞书后台，做检测时的对比使用。
+- 实名认证 [裁剪人脸图片](https://feishu.apifox.cn/api-11310022.md): 无源人脸比对接入需申请白名单，接入前请联系飞书开放平台工作人员，邮箱：openplatform@bytedance.com。
+- 实名认证 [查询人脸认证结果](https://feishu.apifox.cn/api-11308489.md): 无源人脸比对接入需申请白名单，接入前请联系飞书开放平台工作人员，邮箱：openplatform@bytedance.com。
+- 智能门禁 > 用户管理 [获取单个用户信息](https://feishu.apifox.cn/api-9020754.md): 该接口用于获取智能门禁中单个用户的信息。
+- 智能门禁 > 用户管理 [获取用户列表](https://feishu.apifox.cn/api-9020755.md): 使用该接口获取智能门禁中所有用户信息
+- 智能门禁 > 用户管理 [修改用户部分信息](https://feishu.apifox.cn/api-9020756.md): 飞书智能门禁在人脸识别成功后会有韦根信号输出，输出用户的卡号。对于使用韦根协议的门禁系统，企业可使用该接口录入用户卡号。
+- 智能门禁 > 用户管理 [上传人脸图片](https://feishu.apifox.cn/api-9020752.md): 用户需要录入人脸图片才可以使用门禁考勤机。使用该 API 上传门禁用户的人脸图片。
+- 智能门禁 > 用户管理 [下载人脸图片](https://feishu.apifox.cn/api-9020753.md): 对于已经录入人脸图片的用户，可以使用该接口下载用户人脸图片
+- 智能门禁 > 门禁设备 [获取设备列表](https://feishu.apifox.cn/api-9020749.md): 使用该接口获取租户内所有门禁设备。
+- 企业百科 > 草稿 [创建草稿](https://feishu.apifox.cn/api-11315386.md): 草稿并非百科词条，而是指通过 API 发起创建新词条或更新现有词条的申请。百科管理员审核通过后，草稿将变为新的词条或覆盖已有词条。
+- 企业百科 > 草稿 [更新草稿](https://feishu.apifox.cn/api-11318520.md): 根据 draft_id 更新草稿内容，已审批的草稿无法编辑
+- 企业百科 > 词条 [创建免审词条](https://feishu.apifox.cn/api-60846903.md): 通过此接口创建的词条，不需要百科管理员审核可直接写入词库，请慎重使用【租户管理员请慎重审批】。
+- 企业百科 > 词条 [更新免审词条](https://feishu.apifox.cn/api-60848365.md): 通过此接口更新已有的词条，不需要百科管理员审核可直接写入词库，请慎重使用【租户管理员请慎重审批】。
+- 企业百科 > 词条 [提取潜在的百科词条](https://feishu.apifox.cn/api-60850692.md): 提取文本中可能成为百科词条的词语，且不会过滤已经成为百科词条的词语。同时，会返回推荐的别名。
+- 企业百科 > 词条 [获取词条详情](https://feishu.apifox.cn/api-11319123.md): 通过词条 id 拉取对应的实体词详情信息
+- 企业百科 > 词条 [获取词条列表](https://feishu.apifox.cn/api-11320033.md): 通过分页拉取词条数据，支持租户内的全部词条拉取
+- 企业百科 > 词条 [精准搜索词条](https://feishu.apifox.cn/api-11320913.md): 准确匹配词条的关键词、全名、别名属性，并召回对应的 ID
+- 企业百科 > 词条 [模糊搜索词条](https://feishu.apifox.cn/api-11321082.md): 传入关键词，与词条名、别名、释义等信息进行模糊匹配，返回搜到的词条信息。
+- 企业百科 > 词条 [词条高亮](https://feishu.apifox.cn/api-11321103.md): 传入一句话，智能识别句中对应的词条，并返回词条位置和 entity_id，可在外部系统中快速实现百科词条智能高亮。
+- 企业百科 > 分类 [获取百科分类](https://feishu.apifox.cn/api-60851655.md): 获取企业百科当前分类。
+- 企业百科 > 图片管理 [上传图片](https://feishu.apifox.cn/api-60853084.md): 百科词条图片资源上传。
+- 企业百科 > 图片管理 [下载图片](https://feishu.apifox.cn/api-60853540.md): 通过 file_token 下载原图片。
+- 妙记 > 获取妙计统计数据 [获取妙记统计数据](https://feishu.apifox.cn/api-60854052.md): 通过这个接口，可以获得妙记的访问情况统计，包含PV、UV、访问过的 user id、访问过的 user timestamp。
+- 妙记 > 妙记信息 [获取妙记信息](https://feishu.apifox.cn/api-60854480.md): 通过这个接口，可以得到一篇妙记的基础概述信息，包含 owner_id、create_time、标题、封面、时长和 URL。
+- 工作台 > 我的常用推荐规则 [获取当前设置的推荐规则列表](https://feishu.apifox.cn/api-60857299.md): 获取当前设置的推荐规则列表。
+- 企业 [获取企业信息](https://feishu.apifox.cn/api-9020804.md): 获取企业名称、企业编号等企业信息
+
+## Schemas
+- [勋章 i18n_name](https://feishu.apifox.cn/schema-29665406.md): 
+- [勋章 i18n_explanation](https://feishu.apifox.cn/schema-29665423.md): 
+- [person](https://feishu.apifox.cn/schema-10572252.md): 

@@ -1,0 +1,78 @@
+{
+  "id": "resume_001",
+  "email_info": {
+    "subject": "应聘前端工程师 - 张三 - 5 年经验",
+    "from": "zhangsan.dev@gmail.com",
+    "to": "zhelonghuang@qq.com",
+    "received_time": "2026-02-26T09:30:00+08:00",
+    "message_id": "<CALxK9qJ8mN7vH2pQ3rS4tU5vW6xY7zA8bC9dE0fG1hI2jK3@mail.gmail.com>"
+  },
+  "candidate_info": {
+    "name": "张三",
+    "gender": "男",
+    "age": "28",
+    "email": "zhangsan.dev@gmail.com",
+    "phone": "13800138000",
+    "location": "北京市朝阳区",
+    "position": "前端工程师",
+    "self_introduction": "您好，我对贵公司的前端工程师职位非常感兴趣。我有 5 年前端开发经验，精通 React、Vue 等主流框架，有良好的代码习惯和团队协作能力。曾主导多个百万级用户项目的前端架构设计，对性能优化有丰富的实践经验。期望能在一个技术驱动的团队中继续成长。",
+    "education": [
+      {
+        "school": "北京大学",
+        "major": "计算机科学与技术",
+        "degree": "本科",
+        "start_date": "2014-09",
+        "end_date": "2018-06"
+      }
+    ],
+    "work_experience": [
+      {
+        "company": "北京某某科技有限公司",
+        "position": "高级前端工程师",
+        "start_date": "2021-03",
+        "end_date": "2026-02",
+        "description": "负责公司核心产品的前端架构设计和开发，带领 5 人团队完成多个重要项目，包括电商平台重构、数据可视化大屏等。主导引入了 TypeScript、微前端架构等技术栈，显著提升了代码质量和开发效率。"
+      },
+      {
+        "company": "上海某某网络公司",
+        "position": "前端工程师",
+        "start_date": "2018-07",
+        "end_date": "2021-02",
+        "description": "负责公司产品的前端开发工作，主要使用 React 技术栈。参与了公司从 0 到 1 的 SaaS 平台建设，独立负责多个核心模块的开发。"
+      }
+    ],
+    "project_experience": [
+      {
+        "name": "电商平台重构项目",
+        "role": "前端负责人",
+        "start_date": "2023-01",
+        "end_date": "2023-06",
+        "description": "主导公司电商平台的整体重构，采用 Next.js 实现 SSR，将首屏加载时间从 3s 降低到 0.8s，用户转化率提升 15%。"
+      },
+      {
+        "name": "数据可视化大屏",
+        "role": "核心开发",
+        "start_date": "2022-06",
+        "end_date": "2022-12",
+        "description": "使用 ECharts 和 Three.js 开发数据可视化大屏，支持实时数据展示和交互，服务于公司年度展会和日常运营监控。"
+      }
+    ],
+    "skills": "React, Vue, TypeScript, JavaScript, HTML5, CSS3, Node.js, Webpack, Vite, Git",
+    "languages": "普通话（母语），英语（CET-6，可阅读技术文档）",
+    "certificates": "无",
+    "expected_salary": "25-35k",
+    "available_date": "2026-03-15",
+    "summary": "热爱技术，持续学习，有良好的代码习惯和文档习惯。对前端技术有深入理解，关注行业动态和技术趋势。"
+  },
+  "attachments": [
+    {
+      "filename": "张三 - 前端工程师简历.pdf",
+      "size": 245678,
+      "mime_type": "application/pdf",
+      "local_path": "mock/resumes/zhangsan_resume.pdf"
+    }
+  ],
+  "llm_processed": true,
+  "processed_time": "2026-02-26T10:00:00+08:00",
+  "confidence_score": 0.95
+}
