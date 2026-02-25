@@ -18,6 +18,7 @@ export const config = {
   // 大模型配置
   llm: {
     provider: process.env.LLM_PROVIDER || 'doubao',
+    baseUrl: process.env.LLM_BASE_URL || '',
     apiKey: process.env.LLM_API_KEY || '',
     modelName: process.env.LLM_MODEL_NAME || 'doubao-pro-4k',
     temperature: parseFloat(process.env.LLM_TEMPERATURE || '0.1'),
@@ -30,6 +31,7 @@ export const config = {
     appSecret: process.env.FEISHU_APP_SECRET || '',
     bitableToken: process.env.FEISHU_BITABLE_TOKEN || '',
     tableId: process.env.FEISHU_TABLE_ID || '',
+    baseUrl: process.env.FEISHU_BASE_URL || 'https://open.feishu.cn',
   },
 
   // 应用配置
