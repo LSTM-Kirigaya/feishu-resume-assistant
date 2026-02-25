@@ -34,6 +34,12 @@ export const config = {
     baseUrl: process.env.FEISHU_BASE_URL || 'https://open.feishu.cn',
   },
 
+  // 岗位管理配置
+  jobManager: {
+    masterBitableToken: process.env.JOB_MASTER_BITABLE_TOKEN || '',
+    masterTableId: process.env.JOB_MASTER_TABLE_ID || '',
+  },
+
   // 应用配置
   app: {
     nodeEnv: process.env.NODE_ENV || 'development',

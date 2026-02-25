@@ -18,7 +18,8 @@
     "skill:filter:mock": "npm run skill:filter -- --source=mock",
     "skill:filter:preview": "npm run skill:filter -- --source=mock --dryRun",
     "skill:parse": "node .qwen/skills/skill5-resume-pipeline/parse-resume.js",
-    "skill:parse:real": "npm run skill:parse -- --pdf=./mock/real_resumes/黄哲龙.pdf --subject=应聘 --from=zhelonghuang@qq.com"
+    "skill:parse:real": "npm run skill:parse -- --pdf=./mock/real_resumes/黄哲龙.pdf --subject=应聘 --from=zhelonghuang@qq.com",
+    "skill:create-job-master": "node .qwen/skills/skill6-job-manager/create-job-master-bitable.js"
   },
   "keywords": [
     "feishu",

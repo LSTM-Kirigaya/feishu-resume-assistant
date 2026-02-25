@@ -44,12 +44,14 @@ export class ResumePipeline {
    * @param emailSubject 邮件主题
    * @param emailBody 邮件正文
    * @param emailFrom 发件人邮箱
+   * @param targetTable 目标表格（可选，用于岗位匹配）
    */
   async parseFromPdf(
     pdfPath: string,
     emailSubject: string,
     emailBody: string,
-    emailFrom: string
+    emailFrom: string,
+    targetTable?: { appToken: string; tableId: string }
   ): Promise<ResumeParsingResult> {
     try {
       logger.info(`开始解析简历：${pdfPath}`);
@@ -80,8 +82,9 @@ export class ResumePipeline {
       if (this.options.writeToFeishu) {
         logger.debug('步骤 4: 写入飞书多维表格...');
 
-        const appToken = this.options.appToken || process.env.FEISHU_BITABLE_TOKEN;
-        const tableId = this.options.tableId || process.env.FEISHU_TABLE_ID;
+        // 使用目标表格或默认配置
+        const appToken = targetTable?.appToken || this.options.appToken || process.env.FEISHU_BITABLE_TOKEN;
+        const tableId = targetTable?.tableId || this.options.tableId || process.env.FEISHU_TABLE_ID;
 
         if (appToken && tableId) {
           const fields = convertToFeishuFields(resume, emailInfo);
