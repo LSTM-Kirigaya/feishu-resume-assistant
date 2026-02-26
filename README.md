@@ -1,248 +1,185 @@
 # 飞书简历助手 (Feishu Resume Assistant)
 
-基于 AI 的自动化简历处理系统，通过大模型智能识别邮箱中的简历投递邮件，自动提取求职者信息并结构化存储至飞书多维表格。
+> 基于 AI 的自动化简历处理系统，让招聘更高效
 
-## 📋 目录
+## 🎯 产品简介
 
-- [功能特性](#功能特性)
-- [技术栈](#技术栈)
-- [项目结构](#项目结构)
-- [快速开始](#快速开始)
-- [配置说明](#配置说明)
-- [开发指南](#开发指南)
-- [测试](#测试)
-- [相关文档](#相关文档)
+飞书简历助手是一款智能招聘工具，可以自动完成以下工作：
 
-## ✨ 功能特性
+1. **自动监控邮箱** - 24 小时轮询简历投递邮件
+2. **AI 智能识别** - 使用大模型判断是否为简历邮件
+3. **结构化提取** - 自动提取候选人信息（姓名、电话、邮箱、工作经历等）
+4. **自动录入飞书** - 将简历信息写入飞书多维表格，支持按岗位分类管理
 
-- 📧 **邮箱自动监控** - 定期轮询指定邮箱，自动获取新邮件
-- 🤖 **AI 智能识别** - 使用大模型精准识别简历投递邮件
-- 📄 **PDF 简历解析** - 自动解析 PDF 附件，提取结构化信息
-- 📊 **飞书集成** - 自动同步数据至飞书多维表格
-- 🔄 **去重检测** - 智能判断重复投递，自动更新记录
-- 📎 **附件管理** - 自动上传简历附件至飞书云文档
+无需手动筛选邮件，无需手动录入信息，让 HR 从重复工作中解放出来！
 
-## 🛠️ 技术栈
+---
 
-| 类别 | 技术 |
-|------|------|
-| 开发语言 | TypeScript 5.x |
-| 运行时 | Node.js 18+ |
-| 大模型 | 豆包/通义千问等 |
-| PDF 解析 | pdf-parse |
-| 飞书集成 | 飞书开放平台 API |
-| 邮箱协议 | IMAP4 |
-| 测试框架 | Jest |
-| 环境变量 | dotenv |
+## ✨ 核心功能
 
-## 📁 项目结构
+### 📧 邮箱自动监控
+- 支持 QQ 邮箱、163 邮箱等 IMAP 协议邮箱
+- 每 30 秒自动轮询新邮件
+- 自动下载并解析 PDF 简历附件
 
-```
-feishu-resume-assistant/
-├── .qwen/
-│   └── skills/             # 可复用技能目录
-│       ├── SKILL.md        # 技能说明
-│       ├── skill1-bitable-fields/      # 创建多维表格字段
-│       ├── skill2-bitable-records/     # 写入记录
-│       └── skill3-resume-filter/       # 简历筛选
-├── docs/                    # 文档目录
-│   └── PRD.md              # 产品需求文档
-├── src/                     # 源代码目录
-│   ├── config/             # 配置文件
-│   ├── modules/            # 功能模块
-│   ├── services/           # 服务层
-│   ├── types/              # 类型定义
-│   ├── utils/              # 工具函数
-│   └── index.ts            # 入口文件
-├── tests/                   # 测试文件目录
-│   ├── modules/            # 模块测试
-│   ├── services/           # 服务测试
-│   └── utils/              # 工具测试
-├── logs/                    # 日志目录 (自动创建)
-├── temp/                    # 临时文件目录 (自动创建)
-├── .env.example            # 环境变量示例
-├── .gitignore              # Git 忽略配置
-├── jest.config.js          # Jest 测试配置
-├── package.json            # 项目依赖配置
-├── tsconfig.json           # TypeScript 配置
-└── README.md               # 项目说明
-```
+### 🤖 AI 智能识别
+- 使用 DeepSeek 大模型判断邮件是否为简历投递
+- 支持中文和英文简历
+- 置信度评估，准确率高
+
+### 📋 简历结构化提取
+- 自动提取 20+ 项简历信息
+- 支持教育背景、工作经历、项目经历解析
+- 支持技能特长、证书资质等字段
+
+### 📊 飞书多维表格集成
+- 自动写入飞书多维表格
+- 支持岗位管理母表格（可选）
+- 自动匹配岗位，定向写入对应表格
+
+---
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 第一步：安装依赖
 
 ```bash
 npm install
 ```
 
-### 2. 配置环境变量
+### 第二步：配置环境变量
+
+复制 `.env.example` 为 `.env`，并填写配置：
 
 ```bash
-# 复制环境变量示例文件
-cp .env.example .env
+# 邮箱配置（以 QQ 邮箱为例）
+EMAIL_PROTOCOL=imap
+EMAIL_HOST=imap.qq.com
+EMAIL_PORT=993
+EMAIL_USERNAME=你的邮箱@qq.com
+EMAIL_PASSWORD=你的邮箱授权码  # 不是登录密码，是 SMTP 授权码
+EMAIL_SSL=true
+EMAIL_POLL_INTERVAL=30
 
-# 编辑 .env 文件，填入实际配置
+# 大模型配置
+LLM_API_KEY=你的 DeepSeek API Key
+LLM_MODEL_NAME=deepseek-chat
+
+# 飞书配置
+FEISHU_APP_ID=你的飞书应用 App ID
+FEISHU_APP_SECRET=你的飞书应用 App Secret
+FEISHU_BITABLE_TOKEN=你的多维表格 Token
+FEISHU_TABLE_ID=你的表格 ID
 ```
 
-### 3. 运行项目
+**配置说明：**
+- **QQ 邮箱授权码**：登录 QQ 邮箱 → 设置 → 账户 → 开启 IMAP/SMTP 服务 → 获取授权码
+- **DeepSeek API Key**：访问 https://platform.deepseek.com 注册并获取
+- **飞书配置**：访问 https://open.feishu.cn 创建应用并获取
+
+### 第三步：启动服务
 
 ```bash
-# 开发模式（推荐）
 npm run dev
-
-# 构建项目
-npm run build
-
-# 生产环境运行
-npm start
 ```
 
-### 4. 测试简历自动处理
+启动后会显示：
+```
+✅ 飞书简历助手已就绪！
 
-1. 启动服务后，系统会自动连接邮箱并开始轮询
-2. 从另一个邮箱发送简历到配置的邮箱账号
-3. 系统会自动：
-   - 检测新邮件
-   - 使用大模型判断是否为简历投递
-   - 提取简历结构化信息
-   - 写入飞书多维表格
-4. 查看日志输出确认处理结果
+现在可以向以下邮箱发送简历进行测试：
+📧 your_email@qq.com
 
-## ⚙️ 配置说明
-
-### 环境变量
-
-| 变量名 | 说明 | 示例 |
-|--------|------|------|
-| `EMAIL_HOST` | 邮箱服务器 | imap.qq.com |
-| `EMAIL_USERNAME` | 邮箱账号 | hr@company.com |
-| `EMAIL_PASSWORD` | 邮箱密码/授权码 | your_password |
-| `LLM_API_KEY` | 大模型 API 密钥 | your_api_key |
-| `FEISHU_APP_ID` | 飞书 App ID | cli_xxx |
-| `FEISHU_APP_SECRET` | 飞书 App Secret | your_secret |
-| `FEISHU_BITABLE_TOKEN` | 飞书多维表格 Token | your_token |
-
-详细配置请参考 `.env.example` 文件。
-
-## 🎯 技能脚本
-
-项目提供了可复用的技能脚本，用于快速执行常见任务：
-
-### 创建多维表格字段
-
-```bash
-# 使用 npm 脚本
-npm run skill:fields
-
-# 或直接运行
-node .qwen/skills/skill1-bitable-fields/create-fields.js
+系统会自动：
+  1. 检测新邮件
+  2. 判断是否为简历投递
+  3. 提取简历结构化信息
+  4. 写入飞书多维表格
 ```
 
-### 批量写入记录
+### 第四步：发送测试简历
 
-```bash
-# 从 JSON 文件加载数据
-npm run skill:records -- --data=./data.json
+1. 使用另一个邮箱（如 163、Gmail）
+2. 发送一封邮件到配置的邮箱账号
+3. 邮件主题示例：`应聘前端工程师 - 张三 - 5 年经验`
+4. 邮件正文：简单自我介绍
+5. 附件：PDF 简历（可选）
 
-# 程序化调用
-const { writeRecords } = require('./.qwen/skills/skill2-bitable-records/write-records');
-await writeRecords({ records: [...] });
-```
+### 第五步：查看结果
 
-### 简历筛选并写入
-
-```bash
-# 从 Mock 目录加载简历
-npm run skill:filter:mock
-
-# 带筛选规则（最少 5 年经验）
-npm run skill:filter -- --source=mock --minExperience=5
-
-# 预览模式（不实际写入）
-npm run skill:filter:preview
-
-# 关键词筛选
-npm run skill:filter -- --source=mock --keywords="React,Vue" --excludeKeywords="兼职"
-```
-
-详细文档请查看 [`.qwen/skills/SKILL.md`](.qwen/skills/SKILL.md)。
+等待 30-60 秒后，打开飞书多维表格查看自动录入的简历信息。
 
 ---
 
-## 💻 开发指南
+## 📊 使用示例
 
-### 代码规范
-
-- 使用 ESLint 进行代码检查
-- 遵循 TypeScript 严格模式
-- 使用路径别名导入模块
-
-```bash
-# 运行代码检查
-npm run lint
-```
-
-### 路径别名
-
-```typescript
-// 推荐方式 - 使用路径别名
-import { EmailService } from '@services/email';
-import { ResumeParser } from '@modules/resume-parser';
-
-// 不推荐 - 使用相对路径
-import { EmailService } from '../../../services/email';
-```
-
-## 🧪 测试
-
-```bash
-# 运行所有测试
-npm test
-
-# 监听模式 (开发推荐)
-npm run test:watch
-
-# 生成覆盖率报告
-npm run test:coverage
-```
-
-### 测试文件命名规范
-
-测试文件应与源文件同名，添加 `.test.ts` 后缀：
+### 发送的测试邮件
 
 ```
-src/services/email.ts    →  tests/services/email.test.ts
-src/modules/parser.ts    →  tests/modules/parser.test.ts
+收件人：your_email@qq.com
+主题：应聘前端工程师 - 张三 - 5 年经验
+正文：
+    您好，我对贵公司的前端工程师职位很感兴趣。
+    我有 5 年前端开发经验，熟悉 React、Vue 等框架。
+    附件是我的简历，请查收。
+附件：张三 - 前端工程师简历.pdf
 ```
 
-### AI 迭代开发
+### 自动录入到飞书的结果
 
-本项目设计用于 AI 辅助开发，测试文件夹用于收集 AI 生成代码的反馈：
+| 字段 | 值 |
+|------|-----|
+| 姓名 | 张三 |
+| 投递邮箱 | zhangsan@example.com |
+| 联系电话 | 13800138000 |
+| 应聘岗位 | 前端工程师 |
+| 自我介绍 | 您好，我对贵公司的前端工程师职位很感兴趣... |
+| 最高学历 | 本科 |
+| 毕业院校 | XX 大学 |
+| 工作年限 | 5 |
+| 技能特长 | React, Vue, TypeScript, JavaScript |
+| 处理状态 | 待处理 |
+| 投递时间 | 2026-02-26 10:30:00 |
 
-1. AI 生成代码后运行测试
-2. 将测试结果反馈给 AI
-3. AI 根据测试失败信息迭代优化代码
+---
 
-## 📖 相关文档
+## ⚙️ 常见问题
 
-- [产品需求文档 (PRD)](./docs/PRD.md)
-- [飞书开放平台文档](https://open.feishu.cn/document/)
+### Q: QQ 邮箱授权码在哪里获取？
 
-## 📝 开发流程
+A: 登录 QQ 邮箱 → 设置 → 账户 → 开启 IMAP/SMTP 服务 → 生成授权码
 
+### Q: 飞书多维表格 Token 在哪里获取？
+
+A: 打开你的多维表格，URL 中 `/base/` 后面的部分就是 Token。
 ```
-1. 阅读 PRD 了解需求
-   ↓
-2. AI 生成代码实现
-   ↓
-3. 编写/运行测试
-   ↓
-4. 根据测试结果迭代
-   ↓
-5. 重复步骤 2-4 直到通过
+https://bcnkfk6ai293.feishu.cn/base/POQzbpAGGaYKiMsI9yhc1TvSnZL?table=xxx
+                                        ↑ 这就是 Token
 ```
 
-## 📄 License
+### Q: 表格 ID 在哪里获取？
 
-MIT
+A: 多维表格 URL 中 `table=` 后面的部分就是表格 ID。
+
+### Q: 系统多久检查一次邮件？
+
+A: 默认每 30 秒检查一次，可在 `.env` 中修改 `EMAIL_POLL_INTERVAL`。
+
+### Q: 支持哪些邮箱？
+
+A: 支持所有开启 IMAP/SMTP 服务的邮箱，如 QQ 邮箱、163 邮箱、Gmail 等。
+
+### Q: 如何停止服务？
+
+A: 在终端按 `Ctrl+C` 即可停止服务。
+
+---
+
+## 📞 技术支持
+
+如有问题，请查看项目文档或提交 Issue。
+
+---
+
+**版本：** 1.0.0  
+**最后更新：** 2026-02-26
