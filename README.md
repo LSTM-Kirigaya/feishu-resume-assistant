@@ -36,17 +36,16 @@ EMAIL_PASSWORD=你的邮箱授权码  # 不是登录密码，是 SMTP 授权码
 # 大模型配置
 LLM_API_KEY=你的 DeepSeek API Key
 
-# 飞书配置
-FEISHU_APP_ID=你的飞书应用 App ID
-FEISHU_APP_SECRET=你的飞书应用 App Secret
-FEISHU_BITABLE_TOKEN=你的多维表格 Token  # 表格 URL 中 /base/ 后面的部分
-FEISHU_TABLE_ID=你的表格 ID              # URL 中 table= 后面的部分
+# 飞书配置（只需复制多维表格的完整 URL）
+FEISHU_BITABLE_URL=https://bcnkfk6ai293.feishu.cn/base/DQM2bgAKGagm8IsEqZrcfI4tnHh?table=tbl1BraGdrws4Y47
 ```
 
-**配置获取：**
+**配置说明：**
 - **QQ 邮箱授权码**：登录 QQ 邮箱 → 设置 → 账户 → 开启 IMAP/SMTP 服务 → 获取授权码
 - **DeepSeek API Key**：访问 https://platform.deepseek.com 注册并获取
-- **飞书配置**：访问 https://open.feishu.cn 创建应用并获取
+- **飞书多维表格 URL**：在浏览器中打开你的多维表格，复制地址栏的完整 URL 即可
+  - 系统会自动提取表格 Token 和 Table ID
+  - 无需手动配置 FEISHU_BITABLE_TOKEN 和 FEISHU_TABLE_ID
 
 ### 3. 启动服务
 
