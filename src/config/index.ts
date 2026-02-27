@@ -14,7 +14,7 @@ try {
 }
 
 export const config = {
-  // 邮箱配置
+  // 邮箱配置（IMAP 收件 + SMTP 发件）
   email: {
     protocol: process.env.EMAIL_PROTOCOL || 'imap',
     host: process.env.EMAIL_HOST || '',
@@ -24,6 +24,9 @@ export const config = {
     ssl: process.env.EMAIL_SSL === 'true',
     inboxFolder: process.env.EMAIL_INBOX_FOLDER || 'INBOX',
     pollInterval: parseInt(process.env.EMAIL_POLL_INTERVAL || '300', 10) * 1000,
+    // SMTP 发件（QQ 邮箱：smtp.qq.com:465）
+    smtpHost: process.env.EMAIL_SMTP_HOST || (process.env.EMAIL_HOST?.replace(/^imap\./, 'smtp.') || 'smtp.qq.com'),
+    smtpPort: parseInt(process.env.EMAIL_SMTP_PORT || '465', 10),
   },
 
   // 大模型配置
@@ -46,6 +49,8 @@ export const config = {
     baseUrl: bitableInfo?.baseUrl || '',
     accessUrl: bitableInfo?.accessUrl || '',
     url: process.env.FEISHU_BITABLE_URL || '',
+    // 预约会议：日历 ID（可选，不配置则无法创建日程；可从飞书获取主日历 API 获取）
+    calendarId: process.env.FEISHU_CALENDAR_ID || '',
   },
 
   // 应用配置

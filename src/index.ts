@@ -15,6 +15,7 @@ import { logger } from './utils/logger';
 import { emailService, EmailMessage } from './services/email';
 import { resumeProcessor } from './services/resume-processor';
 import { config } from './config';
+import { startFeishuBot } from './services/feishu-bot';
 
 // 全局错误处理
 process.on('uncaughtException', (err) => {
@@ -38,7 +39,16 @@ async function main() {
   logger.info(`飞书表格：${config.feishu.tableId}`);
   logger.info('========================================\n');
 
+  let feishuBotWsClient: ReturnType<typeof startFeishuBot> = null;
+
   try {
+    // 0. 启动飞书机器人长连接（若已配置 APP_ID/APP_SECRET）
+    if (config.feishu.appId && config.feishu.appSecret) {
+      logger.info('步骤 0: 启动飞书机器人长连接...');
+      feishuBotWsClient = startFeishuBot();
+      if (feishuBotWsClient) logger.info('✅ 飞书机器人已就绪，可私聊上传 PDF 简历\n');
+    }
+
     // 1. 连接邮箱
     logger.info('步骤 1: 连接邮箱服务器...');
     await emailService.connect();
@@ -69,7 +79,11 @@ async function main() {
         
         if (result.feishuRecordId) {
           logger.info(`   飞书记录 ID: ${result.feishuRecordId}`);
-          logger.info(`   查看数据：https://bcnkfk6ai293.feishu.cn/base/${config.feishu.bitableToken}?table=${config.feishu.tableId}`);
+          const table = result.matchedTable;
+          const link = table
+            ? `https://bcnkfk6ai293.feishu.cn/base/${table.appToken}?table=${table.tableId}`
+            : `https://bcnkfk6ai293.feishu.cn/base/${config.feishu.bitableToken}?table=${config.feishu.tableId}`;
+          logger.info(`   查看数据：${link}`);
         }
       } else {
         logger.info(`\n⏭️  跳过非简历邮件`);
@@ -101,6 +115,9 @@ async function main() {
     logger.info('  2. 判断是否为简历投递');
     logger.info('  3. 提取简历结构化信息');
     logger.info('  4. 写入飞书多维表格');
+    if (feishuBotWsClient) {
+      logger.info('\n📱 飞书机器人：在飞书中搜索并私聊本应用，上传 PDF 简历可自动录入多维表格');
+    }
     logger.info('\n按 Ctrl+C 停止服务\n');
 
   } catch (error) {

@@ -8,6 +8,8 @@ import { logger } from '../utils/logger';
 import { EmailMessage } from '../services/email';
 import { resumePipeline } from '../services/resume-pipeline';
 import { structuredExtractor } from '../services/structured-extractor';
+import { sendResumeNotification } from '../utils/feishu-notification';
+import { sendResumeReply } from '../services/email-sender';
 import * as path from 'path';
 import * as fs from 'fs';
 
@@ -17,6 +19,8 @@ export interface ResumeProcessResult {
   reason: string;
   resumeData?: any;
   feishuRecordId?: string;
+  matchedTable?: { appToken: string; tableId: string; tableName: string };
+  skipReason?: string;
   error?: string;
 }
 
@@ -69,11 +73,15 @@ export class ResumeProcessor extends EventEmitter {
         (att) => att.filename.toLowerCase().endsWith('.pdf') && att.content
       );
 
-      let resumeResult: any;
+      let resumeResult: Awaited<ReturnType<typeof resumePipeline.parseFromPdf>>;
 
       if (pdfAttachment && pdfAttachment.content) {
         // 有 PDF 附件
-        const tempPdfPath = path.join(process.cwd(), 'temp', 'resume.pdf');
+        const tempDir = path.join(process.cwd(), 'temp');
+        if (!fs.existsSync(tempDir)) {
+          fs.mkdirSync(tempDir, { recursive: true });
+        }
+        const tempPdfPath = path.join(tempDir, 'resume.pdf');
         fs.writeFileSync(tempPdfPath, pdfAttachment.content);
 
         try {
@@ -106,12 +114,61 @@ export class ResumeProcessor extends EventEmitter {
 
       logger.info(`简历提取成功：${resumeResult.resume.name}`);
 
-      // 步骤 4: 写入飞书多维表格
+      // 步骤 4: 检查是否因岗位/数据表匹配而跳过，并发送拒绝回复
+      if (resumeResult.skipReason) {
+        logger.info(`跳过录入：${resumeResult.skipReason}`);
+        try {
+          await sendResumeReply({
+            to: email.from,
+            originalSubject: email.subject,
+            type: 'rejected',
+            rejectReason: resumeResult.skipReason,
+            candidateName: resumeResult.resume?.name,
+          });
+        } catch (replyErr) {
+          logger.warn(`发送拒绝回复失败（不影响主流程）：${replyErr}`);
+        }
+        return {
+          isResume: true,
+          confidence: judgment.confidence,
+          reason: judgment.reason,
+          resumeData: resumeResult.resume,
+          skipReason: resumeResult.skipReason,
+        };
+      }
+
+      // 步骤 5: 写入飞书多维表格后的处理
       let feishuRecordId: string | undefined;
+      let matchedTable: typeof resumeResult.matchedTable;
 
       if (resumeResult.feishuRecordId) {
         feishuRecordId = resumeResult.feishuRecordId;
-        logger.info(`已写入飞书多维表格：${feishuRecordId}`);
+        matchedTable = resumeResult.matchedTable;
+        logger.info(`已写入飞书多维表格：${feishuRecordId} (表格：${matchedTable?.tableName})`);
+
+        // 向招聘群发送简洁通知
+        try {
+          await sendResumeNotification({
+            name: resumeResult.resume!.name,
+            position: resumeResult.resume?.position,
+            matchedTable,
+          });
+          logger.info('已向招聘群发送入库通知');
+        } catch (notifyErr) {
+          logger.warn(`群通知发送失败（不影响主流程）：${notifyErr}`);
+        }
+
+        // 向候选人发送成功回复
+        try {
+          await sendResumeReply({
+            to: email.from,
+            originalSubject: email.subject,
+            type: 'success',
+            candidateName: resumeResult.resume?.name,
+          });
+        } catch (replyErr) {
+          logger.warn(`发送成功回复失败（不影响主流程）：${replyErr}`);
+        }
       }
 
       // 触发自定义事件
@@ -119,6 +176,7 @@ export class ResumeProcessor extends EventEmitter {
         email,
         resume: resumeResult.resume,
         feishuRecordId,
+        matchedTable,
       });
 
       return {
@@ -127,6 +185,7 @@ export class ResumeProcessor extends EventEmitter {
         reason: judgment.reason,
         resumeData: resumeResult.resume,
         feishuRecordId,
+        matchedTable,
       };
     } catch (error) {
       logger.error(`处理邮件失败：${error}`);

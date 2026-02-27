@@ -107,6 +107,81 @@ ${body.substring(0, 2000)}`;
   }
 
   /**
+   * 基于简历与邮件全文 + 所有数据表，在同一个上下文中由大模型判断应录入哪张表或拒绝
+   * 不再依赖「应聘岗位」字段，而是综合 PDF 内容、邮件内容与数据表语义进行匹配
+   * @param content 简历与邮件全文
+   * @param tables 所有可选数据表（表名通常对应招聘岗位）
+   * @returns 匹配的表信息，或拒绝原因
+   */
+  async matchTableForResume(
+    content: { pdfText: string; emailSubject: string; emailBody: string },
+    tables: { tableId: string; tableName: string; description?: string }[]
+  ): Promise<{ tableId: string; tableName: string; reason: string } | { reject: true; reason: string }> {
+    if (tables.length === 0) {
+      return { reject: true, reason: '多维表格中没有可用的数据表' };
+    }
+
+    // 表名与描述分开展示，避免大模型返回带描述导致匹配失败
+    const tableList = tables
+      .map(t => `- 表名：${t.tableName}${t.description ? ` | 说明：${t.description}` : ''}`)
+      .join('\n');
+    const pdfSnippet = (content.pdfText || '').trim().substring(0, 6000);
+
+    const systemPrompt = `你是一个招聘数据表匹配助手。你需要根据求职者的简历内容、邮件主题和正文，综合判断应将此简历录入哪一张数据表，或拒绝录入。
+
+数据表通常代表不同的招聘岗位或职位类型。请结合以下信息做出判断：
+1. 简历中的技能、经历、学历、自我描述
+2. 邮件主题和正文中可能透露的应聘意向（如「应聘XX岗位」）
+3. 若简历未明确写明岗位，可根据技能和经历推断最匹配的表
+
+严格按以下 JSON 格式返回（不要添加其他内容）：
+- action: "accept" 或 "reject"
+- tableName: 当 action 为 "accept" 时，必须填写下方「可选数据表」中某一项的【表名】（仅表名，不要包含「说明」部分）；为 "reject" 时省略
+- reason: 简要说理由（如：技能与「前端工程师」匹配；或：未找到匹配岗位，拒绝录入）`;
+
+    const userPrompt = `【可选数据表】
+${tableList}
+
+【简历内容（PDF 解析）】
+${pdfSnippet || '（无 PDF 内容）'}
+
+【邮件主题】
+${content.emailSubject || '（无）'}
+
+【邮件正文】
+${content.emailBody ? content.emailBody.substring(0, 2000) : '（无）'}
+
+请根据上述简历与邮件的整体内容，判断应录入哪张表，或是否拒绝。若录入，tableName 仅填「表名」列的值，不要加说明。`;
+
+    try {
+      const response = await this.callLLM(systemPrompt, userPrompt) as {
+        action?: string;
+        tableName?: string;
+        reason?: string;
+      };
+
+      if (response.action === 'reject' || !response.tableName) {
+        const reason = (response.reason || '未找到匹配的数据表').trim();
+        logger.info(`大模型判定拒绝录入：${reason}`);
+        return { reject: true, reason };
+      }
+
+      const trimmedName = (response.tableName || '').trim().replace(/[（(].*[）)]$/, '').trim();
+      const matched = tables.find(t => t.tableName === response.tableName || t.tableName === trimmedName);
+      if (!matched) {
+        logger.warn(`大模型返回的表名 "${response.tableName}" 不在候选列表中，拒绝录入`);
+        return { reject: true, reason: `返回的表名 "${response.tableName}" 与现有数据表不匹配` };
+      }
+
+      logger.info(`大模型匹配到数据表：${matched.tableName}，理由：${response.reason || '-'}`);
+      return { tableId: matched.tableId, tableName: matched.tableName, reason: response.reason || '' };
+    } catch (error) {
+      logger.error(`大模型表匹配失败：${error}`);
+      return { reject: true, reason: `表匹配调用失败：${error}` };
+    }
+  }
+
+  /**
    * 基于关键词的降级判断
    */
   private keywordBasedJudge(subject: string, body: string): {

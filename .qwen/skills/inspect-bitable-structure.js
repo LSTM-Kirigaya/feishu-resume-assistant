@@ -8,9 +8,12 @@ const https = require('https');
 const path = require('path');
 const fs = require('fs');
 
-// 加载 .env
+// 加载 .env（优先 .qwen/.env，其次项目根 .env）
 function loadEnv() {
-  const envPath = path.resolve(__dirname, '../.env');
+  let envPath = path.resolve(__dirname, '../.env');
+  if (!fs.existsSync(envPath)) {
+    envPath = path.resolve(__dirname, '../../.env');
+  }
   if (fs.existsSync(envPath)) {
     const envContent = fs.readFileSync(envPath, 'utf-8');
     envContent.split('\n').forEach(line => {
@@ -222,7 +225,12 @@ async function main() {
   console.log('=== 飞书多维表格结构检查 ===');
   console.log('========================================\n');
   
-  const TARGET_BITABLE_TOKEN = process.env.FEISHU_BITABLE_TOKEN || 'DQM2bgAKGagm8IsEqZrcfI4tnHh';
+  let TARGET_BITABLE_TOKEN = process.env.FEISHU_BITABLE_TOKEN;
+  if (!TARGET_BITABLE_TOKEN && process.env.FEISHU_BITABLE_URL) {
+    const m = process.env.FEISHU_BITABLE_URL.match(/base\/([^?/]+)/);
+    if (m) TARGET_BITABLE_TOKEN = m[1];
+  }
+  TARGET_BITABLE_TOKEN = TARGET_BITABLE_TOKEN || 'DQM2bgAKGagm8IsEqZrcfI4tnHh';
   
   console.log(`目标多维表格：${TARGET_BITABLE_TOKEN}`);
   console.log(`URL: https://bcnkfk6ai293.feishu.cn/base/${TARGET_BITABLE_TOKEN}\n`);

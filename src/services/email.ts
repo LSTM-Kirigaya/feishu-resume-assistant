@@ -3,8 +3,8 @@
  * 通过 IMAP 协议连接邮箱服务器，轮询新邮件
  */
 
-import * as Imap from 'imap';
-import { simpleParser, ParsedMail } from 'mailparser';
+import Imap = require('imap');
+import { simpleParser } from 'mailparser';
 import * as fs from 'fs';
 import * as path from 'path';
 import { EventEmitter } from 'events';
@@ -41,13 +41,21 @@ export interface EmailConfig {
   pollInterval: number;
 }
 
+/** 从 mailparser 的 AddressObject 提取显示文本 */
+function formatAddress(addr: { text?: string; address?: string } | Array<{ text?: string; address?: string }> | undefined): string {
+  if (!addr) return '';
+  const a = Array.isArray(addr) ? addr[0] : addr;
+  return (a as any)?.text ?? (a as any)?.address ?? '';
+}
+
 /**
  * 邮箱服务类
  */
 export class EmailService extends EventEmitter {
   private config: EmailConfig;
   private imap: Imap | null = null;
-  private seenUids: Set<string> = new Set();
+  /** 上次处理到的最大 UID，只拉取 UID 更大的新邮件 */
+  private lastProcessedUid: number = 0;
   private isRunning: boolean = false;
   private pollTimer: NodeJS.Timeout | null = null;
 
@@ -88,7 +96,7 @@ export class EmailService extends EventEmitter {
         resolve();
       });
 
-      this.imap.once('error', (err) => {
+      this.imap.once('error', (err: Error) => {
         logger.error(`邮箱连接失败：${err.message}`);
         reject(err);
       });
@@ -113,8 +121,8 @@ export class EmailService extends EventEmitter {
     this.isRunning = true;
     logger.info(`开始轮询邮件，间隔：${this.config.pollInterval / 1000}秒`);
 
-    // 先获取已读邮件的 UID，避免处理历史邮件
-    await this.markExistingEmailsAsSeen();
+    // 初始化 lastProcessedUid：只处理启动后到达的新邮件
+    await this.initLastProcessedUid();
 
     // 开始轮询
     this.pollTimer = setInterval(() => {
@@ -157,9 +165,10 @@ export class EmailService extends EventEmitter {
   }
 
   /**
-   * 标记现有邮件为已读
+   * 初始化 lastProcessedUid：取当前邮箱最大 UID，后续只拉取比它大的新邮件
+   * 不扫描全库，仅读取 box.uidnext 即可
    */
-  private async markExistingEmailsAsSeen(): Promise<void> {
+  private async initLastProcessedUid(): Promise<void> {
     return new Promise((resolve, reject) => {
       if (!this.imap) {
         reject(new Error('IMAP 未连接'));
@@ -172,32 +181,16 @@ export class EmailService extends EventEmitter {
           return;
         }
 
-        // 搜索所有邮件
-        this.imap!.search(['ALL'], (err, results) => {
-          if (err) {
-            reject(err);
-            return;
-          }
-
-          if (!results || results.length === 0) {
-            resolve();
-            return;
-          }
-
-          // 获取所有邮件的 UID
-          results.forEach((uid) => {
-            this.seenUids.add(uid.toString());
-          });
-
-          logger.info(`已标记 ${results.length} 封现有邮件为已读`);
-          resolve();
-        });
+        // uidnext = 下一封新邮件将分配的 UID，现有邮件最大 UID = uidnext - 1
+        this.lastProcessedUid = box.uidnext ? box.uidnext - 1 : 0;
+        logger.info(`初始化完成，lastProcessedUid=${this.lastProcessedUid}（只处理 UID > ${this.lastProcessedUid} 的新邮件）`);
+        resolve();
       });
     });
   }
 
   /**
-   * 获取新邮件
+   * 获取新邮件（仅拉取 UID > lastProcessedUid 的邮件，不依赖已读状态）
    */
   private async fetchNewEmails(): Promise<void> {
     return new Promise((resolve, reject) => {
@@ -206,14 +199,15 @@ export class EmailService extends EventEmitter {
         return;
       }
 
-      this.imap.openBox(this.config.inboxFolder, false, (err, box) => {
+      this.imap.openBox(this.config.inboxFolder, false, (err) => {
         if (err) {
           reject(err);
           return;
         }
 
-        // 搜索未读邮件
-        this.imap!.search(['UNSEEN'], (err, results) => {
+        // 只搜索 UID 大于 lastProcessedUid 的邮件（增量拉取，不扫全库）
+        const uidRange = `${this.lastProcessedUid + 1}:*`;
+        this.imap!.search([['UID', uidRange]], (err, results) => {
           if (err) {
             reject(err);
             return;
@@ -224,22 +218,22 @@ export class EmailService extends EventEmitter {
             return;
           }
 
-          logger.debug(`发现 ${results.length} 封新邮件`);
+          logger.debug(`发现 ${results.length} 封新邮件 (UID ${uidRange})`);
 
-          // 获取每封邮件的内容
+          // 获取每封邮件的内容（不修改已读状态，仅按 UID 增量处理）
           const fetch = this.imap!.fetch(results, {
             bodies: '',
             struct: true,
-            markSeen: true, // 标记为已读
+            markSeen: false,
           });
 
           let processedCount = 0;
 
           fetch.on('message', (msg, seqno) => {
-            const attributes: any = {};
+            const attributes: { uid?: number } = {};
             let emailBuffer: Buffer[] = [];
 
-            msg.on('body', (stream, info) => {
+            msg.on('body', (stream) => {
               stream.on('data', (chunk) => {
                 emailBuffer.push(chunk);
               });
@@ -248,12 +242,17 @@ export class EmailService extends EventEmitter {
                 try {
                   const emailContent = Buffer.concat(emailBuffer);
                   const parsed = await simpleParser(emailContent);
-                  
+
+                  const emailId = attributes.uid != null ? attributes.uid.toString() : `${seqno}-${Date.now()}`;
+
+                  const fromText = formatAddress(parsed.from);
+                  const toText = formatAddress(parsed.to);
+
                   const email: EmailMessage = {
-                    id: info.uid.toString(),
+                    id: emailId,
                     subject: parsed.subject || '',
-                    from: parsed.from?.text || '',
-                    to: parsed.to?.text || '',
+                    from: fromText,
+                    to: toText,
                     date: parsed.date || new Date(),
                     body: parsed.text || '',
                     htmlBody: parsed.html || '',
@@ -279,7 +278,7 @@ export class EmailService extends EventEmitter {
                   }
 
                   logger.info(`收到新邮件：${email.subject} (from: ${email.from})`);
-                  
+
                   // 触发新邮件事件
                   this.emit('newEmail', email);
 
@@ -302,7 +301,10 @@ export class EmailService extends EventEmitter {
           });
 
           fetch.once('end', () => {
-            logger.debug(`邮件处理完成，共 ${processedCount} 封`);
+            // 更新 lastProcessedUid，避免重复拉取
+            const maxUid = Math.max(...results);
+            this.lastProcessedUid = Math.max(this.lastProcessedUid, maxUid);
+            logger.debug(`邮件处理完成，共 ${processedCount} 封，lastProcessedUid 更新为 ${this.lastProcessedUid}`);
             resolve();
           });
         });

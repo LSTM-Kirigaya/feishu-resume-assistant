@@ -93,7 +93,12 @@ export type EmailInfo = z.infer<typeof EmailInfoSchema>;
 export type ResumeSubmission = z.infer<typeof ResumeSubmissionSchema>;
 
 // 转换为飞书多维表格字段
-export function convertToFeishuFields(resume: Resume, emailInfo: EmailInfo): Record<string, any> {
+// fileToken 可选，上传 PDF 后传入以填充「简历附件」字段
+export function convertToFeishuFields(
+  resume: Resume,
+  emailInfo: EmailInfo,
+  fileToken?: string
+): Record<string, any> {
   const fields: Record<string, any> = {};
   
   // 基本信息
@@ -127,7 +132,7 @@ export function convertToFeishuFields(resume: Resume, emailInfo: EmailInfo): Rec
   if (resume.availableDate) {
     const date = new Date(resume.availableDate);
     if (!isNaN(date.getTime())) {
-      fields['到岗时间'] = Math.floor(date.getTime() / 1000);
+      fields['到岗时间'] = date.getTime();
     }
   }
   if (resume.skills) fields['技能特长'] = resume.skills;
@@ -136,9 +141,12 @@ export function convertToFeishuFields(resume: Resume, emailInfo: EmailInfo): Rec
   fields['邮件主题'] = emailInfo.subject;
   fields['处理状态'] = '待处理';
   fields['备注'] = emailInfo.from ? `来自 ${emailInfo.from} 的简历投递` : '';
-  fields['投递时间'] = emailInfo.receivedTime ? 
-    Math.floor(new Date(emailInfo.receivedTime).getTime() / 1000) : 
-    Math.floor(Date.now() / 1000);
+  if (fileToken) {
+    fields['简历附件'] = [{ file_token: fileToken }];
+  }
+  fields['投递时间'] = emailInfo.receivedTime
+    ? new Date(emailInfo.receivedTime).getTime()
+    : Date.now();
   
   // 过滤空值
   Object.keys(fields).forEach(key => {
